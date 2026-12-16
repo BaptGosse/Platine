@@ -1,0 +1,384 @@
+{
+	"chrome": {
+		"skip": "Zum Inhalt springen",
+		"main": "Hauptmenü",
+		"more": "Mehr",
+		"home": "Start",
+		"install": "Installation",
+		"tests": "Tests",
+		"source": "Quellcode",
+		"legal": "DMCA und rechtliche Hinweise",
+		"rights": "Konvertiere nur Inhalte, an denen du die Rechte hast.",
+		"licence": "Freie Software unter der MIT-Lizenz.",
+		"choose": "Sprache",
+		"theme": "Design",
+		"themes": {
+			"red": "Rot",
+			"white": "Weiß",
+			"dark": "Dunkel"
+		}
+	},
+	"copy": {
+		"button": "Befehl kopieren",
+		"done": "Kopiert",
+		"failed": "Kopieren fehlgeschlagen"
+	},
+	"home": {
+		"title": "Link einfügen, MP3 bekommen",
+		"description": "Platine ist eine freie Web-App, die du selbst betreibst. Sie macht aus einem Link von YouTube, SoundCloud, Bandcamp und hunderten weiteren Seiten eine MP3 mit 320 kbps samt Titel, Interpret und Cover.",
+		"heading": "Link einfügen, MP3 bekommen.",
+		"lead": "Platine ist eine kleine Web-App, die auf deinem eigenen Rechner läuft. Gib ihr einen Link von YouTube, SoundCloud, Bandcamp oder hunderten weiteren Seiten, für einen einzelnen Titel oder eine ganze Playlist. Du bekommst MP3s mit 320 kbps zurück, mit Titel, Interpret und Cover.",
+		"install": "Platine installieren",
+		"source": "Quellcode ansehen",
+		"hint": "Greif dir die Platte, um durch die Seite zu scrollen.",
+		"app": {
+			"heading": "Jeder Titel ist eine Platte",
+			"body": "Sie dreht sich während der Konvertierung, und der Ring darum füllt sich Stück für Stück. Ein einzelner Titel wird gespeichert, sobald er fertig ist, eine Playlist kommt als ein einziges Zip. Du kannst den Tab ruhig schließen, deine Liste ist danach noch da.",
+			"desktop": "Platine auf dem Computer: eine Playlist wird konvertiert, die Platten drehen sich",
+			"phone": "Platine auf dem Smartphone: zwei Titel zum Speichern bereit"
+		},
+		"sources": {
+			"heading": "Was du einfügen kannst",
+			"list": [
+				{
+					"name": "YouTube",
+					"body": "Videos und Playlists."
+				},
+				{
+					"name": "YouTube Music",
+					"body": "Titel, Alben und Playlists."
+				},
+				{
+					"name": "SoundCloud",
+					"body": "Titel und Sets."
+				},
+				{
+					"name": "Bandcamp",
+					"body": "Titel und Alben."
+				},
+				{
+					"name": "Spotify",
+					"body": "Titel, Alben und Playlists. Der Ton von Spotify ist gesperrt: Platine liest dort die Angaben aus und findet dieselbe Aufnahme auf YouTube Music."
+				}
+			],
+			"rest": "Und die hunderten weiteren Seiten, die",
+			"restLink": "yt-dlp unterstützt"
+		},
+		"file": {
+			"heading": "Eine Datei zum Behalten",
+			"body": "Die Angaben und das Cover stecken in der MP3, sodass sie in deiner Musikbibliothek gleich am richtigen Platz landet.",
+			"caption": "Elektronomia - Sky High.mp3",
+			"fields": [
+				[
+					"Titel",
+					"Sky High"
+				],
+				[
+					"Interpret",
+					"Elektronomia"
+				],
+				[
+					"Album",
+					"Top 50 NCS"
+				],
+				[
+					"Track",
+					"15"
+				],
+				[
+					"Jahr",
+					"2018"
+				],
+				[
+					"Cover",
+					"enthalten"
+				],
+				[
+					"Länge",
+					"3:56"
+				],
+				[
+					"Bitrate",
+					"320 kbps"
+				],
+				[
+					"Größe",
+					"9,6 MB"
+				]
+			],
+			"honest": "Was 320 kbps hier bedeuten: YouTube streamt mit 130 bis 160 kbps, SoundCloud mit 128. Mit 320 zu konvertieren verhindert, dass unterwegs noch mehr verloren geht. Es bringt nicht zurück, was die Quelle nie hatte."
+		},
+		"yours": {
+			"heading": "Es läuft bei dir zu Hause",
+			"list": [
+				[
+					"Kein Konto",
+					"Du musst dich nirgends anmelden, und Platine meldet nichts an niemanden."
+				],
+				[
+					"Nichts sammelt sich an",
+					"Jede MP3 wird eine Stunde nach der Konvertierung gelöscht. Die Frist kannst du ändern."
+				],
+				[
+					"Auf dem Smartphone",
+					"Installiere sie über den Browser. Unter Android taucht sie dann auf, wenn du einen Song teilst."
+				],
+				[
+					"Im Terminal",
+					"Der Befehl platine download erledigt dasselbe, samt Fortschrittsbalken."
+				],
+				[
+					"Auf einem Server",
+					"Ein Container im Nur-Lese-Modus, ein Helm-Chart und, wenn du willst, ein Passwort."
+				],
+				[
+					"In zwei Sprachen",
+					"Französisch und Englisch, in Rot oder in Dunkel."
+				]
+			]
+		},
+		"tests": {
+			"count": {
+				"one": "{count} Test vor jedem Release",
+				"other": "{count} Tests vor jedem Release"
+			},
+			"none": "Getestet vor jedem Release",
+			"body": "Veröffentlicht wird erst, wenn alle bestehen, mit jeder Codezeile abgedeckt und ohne bekannte schwere Schwachstelle, die ein Update der Abhängigkeiten beheben würde.",
+			"link": "Letzte Ergebnisse ansehen"
+		},
+		"end": {
+			"heading": "Leg die Platte auf",
+			"body": "Ein Befehl, dann öffnest du localhost:8320 in deinem Browser.",
+			"link": "Weitere Wege zur Installation"
+		}
+	},
+	"install": {
+		"title": "Installation",
+		"description": "Platine auf deinem Computer, auf einem Server oder auf Kubernetes betreiben und einrichten.",
+		"heading": "Platine installieren",
+		"lead": "Am schnellsten geht es mit dem Container, mit Podman oder Docker. Er bringt alles mit, was Platine braucht, auch FFmpeg.",
+		"container": {
+			"heading": "Auf deinem Computer",
+			"body": "Dann öffnest du http://localhost:8320. Platine antwortet nur deinem eigenen Rechner und vergisst alles, sobald es stoppt.",
+			"docker": "Mit Docker ersetzt du podman durch docker."
+		},
+		"keep": {
+			"heading": "Dauerhaft laufen lassen",
+			"body": "Im Repository liegt eine Compose-Datei: Platine startet im Hintergrund und startet von selbst neu.",
+			"after": "make down hält es an, make logs zeigt, was es tut. Mit Docker nimmst du make up CONTAINER=docker."
+		},
+		"terminal": {
+			"heading": "Im Terminal",
+			"body": "Nur für die Kommandozeile brauchst du FFmpeg und uv. Gib ihr so viele Links, wie du willst."
+		},
+		"phone": {
+			"heading": "Auf dem Smartphone",
+			"body": "Sobald Platine über HTTPS erreichbar ist, bietet der Browser an, es als App zu installieren. Unter Android erscheint es dann im Teilen-Menü: Teile einen Song aus einer anderen App, und seine Konvertierung startet. Am Computer erledigt ein Lesezeichen am Seitenende dasselbe mit einem Klick."
+		},
+		"kubernetes": {
+			"heading": "Auf Kubernetes",
+			"body": "Das Chart bringt einen Ingress oder eine Gateway-API-Route mit, eine Netzwerkrichtlinie, die interne Adressen sperrt, und Prometheus-Metriken. Bleib bei einem einzigen Replikat: Die Konvertierungen liegen im Arbeitsspeicher."
+		},
+		"warning": {
+			"heading": "Behalte es für dich",
+			"body": "Sobald Platine aus dem Internet erreichbar ist, setze ein Passwort mit PLATINE_AUTH_PASSWORD, im Chart mit auth.enabled. Eine Konvertierungsseite, die für alle offen ist, ist genau das, was Rechteinhaber verfolgen."
+		},
+		"settings": {
+			"heading": "Einstellungen",
+			"body": "Alle sind optionale Umgebungsvariablen.",
+			"columns": [
+				"Variable",
+				"Standard",
+				"Wofür sie da ist"
+			],
+			"none": "keiner",
+			"list": [
+				[
+					"PLATINE_MAX_CONCURRENT",
+					"3",
+					"Konvertierungen, die gleichzeitig laufen"
+				],
+				[
+					"PLATINE_FILE_TTL",
+					"3600",
+					"Sekunden, bevor eine fertige MP3 gelöscht wird"
+				],
+				[
+					"PLATINE_MAX_PLAYLIST_ITEMS",
+					"100",
+					"Höchstzahl an Titeln aus einer Playlist oder einem Album"
+				],
+				[
+					"PLATINE_MAX_QUEUED",
+					"500",
+					"Höchstzahl wartender Konvertierungen, bevor Platine neue ablehnt"
+				],
+				[
+					"PLATINE_AUTH_PASSWORD",
+					"",
+					"Passwort, das auf jeder Seite abgefragt wird"
+				],
+				[
+					"PLATINE_AUTH_USERNAME",
+					"platine",
+					"Der dazugehörige Benutzername"
+				],
+				[
+					"PLATINE_COOKIES_FILE",
+					"",
+					"cookies.txt-Datei, für alles, was eine Anmeldung verlangt"
+				],
+				[
+					"PLATINE_PROXY",
+					"",
+					"Proxy für alle ausgehenden Anfragen"
+				],
+				[
+					"PLATINE_WORKDIR",
+					"/tmp/platine",
+					"Ordner, in dem die Konvertierungen laufen"
+				]
+			]
+		},
+		"broken": {
+			"heading": "Wenn eine Seite nicht mehr funktioniert",
+			"body": "Seiten ändern sich oft, und yt-dlp zieht nach. Hol dir zuerst das neueste Image. Wenn YouTube von deinem Server verlangt zu beweisen, dass er kein Roboter ist, gib Platine die Cookies eines angemeldeten Browsers oder einen Proxy."
+		}
+	},
+	"tests": {
+		"title": "Tests",
+		"description": "Ergebnisse des letzten Durchlaufs der Platine-Tests: jeder Test, die Abdeckung des Codes und die Prüfungen vor jedem Release.",
+		"heading": {
+			"none": "Noch kein Test gelaufen",
+			"failed": "{failed} von {total} Tests fehlgeschlagen",
+			"some": "{passed} von {total} Tests bestanden",
+			"all": "{total} Tests, alle bestanden"
+		},
+		"lead": "Bevor eine Schallplatte in den Verkauf geht, schickt das Presswerk eine Testpressung mit weißem Label, die man von vorn bis hinten anhört. Das hier ist die von Platine: Jede Rille ist ein Test, und bei jeder Änderung läuft die ganze Platte von Neuem.",
+		"last": "Zuletzt gespielt am",
+		"commit": "Commit",
+		"log": "vollständiges Log",
+		"label": "Testpressung",
+		"count": {
+			"one": "{count} Test",
+			"other": "{count} Tests"
+		},
+		"record": "Eine Platte mit {files} Tracks, einer für jede Testdatei, und {total} Rillen, eine für jeden Test.",
+		"outcomes": {
+			"passed": "Bestanden",
+			"failed": "Fehlgeschlagen",
+			"skipped": "Übersprungen"
+		},
+		"point": "Zeig auf eine Rille, um ihren Namen zu lesen.",
+		"checks": {
+			"heading": "Bevor die Nadel aufsetzt",
+			"list": {
+				"ruff": [
+					"Stil",
+					"Ruff"
+				],
+				"mypy": [
+					"Typen",
+					"mypy"
+				],
+				"pylint": [
+					"Codequalität",
+					"Pylint, 10 von 10 Pflicht"
+				],
+				"python": [
+					"Server und Kommandozeile",
+					"pytest"
+				],
+				"js": [
+					"Oberfläche",
+					"Deno"
+				],
+				"coverage": [
+					"Jede Zeile abgedeckt",
+					"lcov"
+				],
+				"security": [
+					"Bekannte Schwachstellen und geleakte Secrets",
+					"Trivy"
+				],
+				"helm": [
+					"Kubernetes-Chart",
+					"Helm und kubeconform"
+				]
+			},
+			"results": {
+				"success": "Bestanden",
+				"failure": "Fehlgeschlagen",
+				"other": "Nicht ausgeführt"
+			}
+		},
+		"sides": {
+			"python": "A-Seite, der Server",
+			"js": "B-Seite, die Oberfläche"
+		},
+		"names": "Die Namen der Tests sind auf Englisch, wie der Code.",
+		"coverage": {
+			"heading": "Abdeckung",
+			"body": "Der Teil des Codes, den die Tests durchlaufen. Unter 100 % wird nichts veröffentlicht.",
+			"columns": [
+				"Datei",
+				"Zeilen",
+				"Zweige",
+				"Funktionen"
+			],
+			"python": "Zeile für Zeile, der Server",
+			"js": "Zeile für Zeile, die Oberfläche"
+		},
+		"history": {
+			"heading": "Letzte Pressungen",
+			"success": "bestanden",
+			"failure": "fehlgeschlagen",
+			"other": "abgebrochen"
+		}
+	},
+	"legal": {
+		"ttl": "1 Stunde",
+		"site": {
+			"title": "Diese Website",
+			"body": "Sie wird von {publisher} herausgegeben und von {host} gehostet. Sie setzt keine Cookies und misst nichts: Dein Design und deine Sprache bleiben in deinem Browser. GitHub speichert die IP-Adressen der Besucher aus Sicherheitsgründen."
+		},
+		"notice": {
+			"title": "DMCA und rechtliche Hinweise",
+			"intro": "Platine ist freie Open-Source-Software, die jeder auf dem eigenen Computer oder Server betreiben kann. Sie wandelt die Links, die ihr Nutzer eingibt, in MP3 um, und zwar nur für diesen Nutzer.",
+			"hosting": {
+				"title": "Es werden keine Inhalte gehostet",
+				"body": "Platine hostet, indexiert, teilt und veröffentlicht weder Audio noch Video. Es hat keinen Katalog und keine Suchmaschine: Es konvertiert nur die Links, die sein Nutzer eingibt. Jede Datei wird auf dem Server der Instanz erstellt, nur für die Person, die sie angefordert hat, und {{ttl}} nach der Konvertierung gelöscht."
+			},
+			"privateCopy": {
+				"title": "Die Ausnahme für die Privatkopie",
+				"body": "In Frankreich erlaubt die Privatkopie-Ausnahme (Artikel L122-5 des französischen Code de la propriété intellectuelle), ein Werk für den streng privaten Gebrauch zu kopieren, im Gegenzug für die Abgabe auf Speichermedien (Leerträgervergütung). Sie gilt für Kopien aus einer rechtmäßigen Quelle, die für den eigenen Gebrauch aufbewahrt werden, und erlaubt es nicht, einen technischen Schutz (DRM) zu umgehen. Viele andere Länder kennen eine ähnliche Ausnahme, jeweils mit eigenen Bedingungen, manche haben keine: Prüfe das Recht, das an deinem Wohnort gilt."
+			},
+			"lawful": {
+				"title": "Eine rechtmäßige Nutzung",
+				"body": "Platine bietet keine Inhalte an, macht nichts öffentlich zugänglich und lehnt DRM-geschützte Medien ab. Es lässt sich rechtmäßig nutzen, für Inhalte, an denen du die Rechte hast, oder im Rahmen der Privatkopie-Ausnahme, wo es sie gibt. Ob eine Kopie rechtmäßig ist, hängt von ihrer Quelle und vom Recht deines Landes ab."
+			},
+			"responsibility": {
+				"title": "Deine Verantwortung",
+				"body": "Du allein entscheidest, was du konvertierst, und du haftest dafür. Lade nur Inhalte herunter, an denen du die Rechte hast: deine eigenen Werke, Inhalte, deren Lizenz es erlaubt, oder eine persönliche Kopie eines Werks, das du rechtmäßig besitzt, zum Beispiel einer gekauften Platte, soweit das Gesetz es erlaubt. Die Autoren von Platine sind für die Nutzung nicht verantwortlich."
+			},
+			"noIncitement": {
+				"title": "Keine Aufforderung",
+				"body": "Platine fordert niemanden dazu auf, Inhalte ohne die Erlaubnis der Rechteinhaber herunterzuladen, und bewirbt kein geschütztes Werk. Viele Seiten, darunter YouTube und Spotify, verbieten Downloads außerdem in ihren Nutzungsbedingungen."
+			},
+			"takedown": {
+				"title": "DMCA und Löschanfragen",
+				"body": "Da Platine keine Datei länger als {{ttl}} aufbewahrt und nichts veröffentlicht, gibt es im Projekt nichts zu entfernen. Jede Platine-Instanz ist unabhängig und wird von der Person betrieben, die sie installiert hat: Wenn du glaubst, dass eine davon deine Rechte verletzt, wende dich an die Person oder das Unternehmen, das sie betreibt."
+			},
+			"license": {
+				"title": "Lizenz",
+				"body": "Platine steht unter der MIT-Lizenz und wird ohne jegliche Gewährleistung bereitgestellt, wie es ist."
+			},
+			"note": "Diese Seite fasst den rechtlichen Rahmen so zusammen, wie wir ihn verstehen. Sie ist keine Rechtsberatung."
+		}
+	},
+	"missing": {
+		"title": "Seite nicht gefunden",
+		"body": "Diese Seite gibt es nicht oder nicht mehr.",
+		"link": "Zurück zur Startseite"
+	}
+}

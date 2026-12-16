@@ -16,5 +16,10 @@ scan:
     - .mypy_cache
     - .pytest_cache
     - .ruff_cache
+    - .worktrees
+    - site/node_modules
+    - site/.svelte-kit
+    - site/build
+    - site/data
 vulnerability:
   ignore-unfixed: true

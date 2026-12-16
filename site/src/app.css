@@ -1,0 +1,258 @@
+/* The site of Platine wears the clothes of the application: same red, same type, same record. */
+
+@font-face {
+	font-family: 'Archivo';
+	src: url('$platine/vendor/fonts/archivo-latin.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-stretch: 62% 125%;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+/* Archivo has no Cyrillic: Roboto Flex takes over. Browsers only join two files into one face when
+   their weights and widths are declared alike. */
+@font-face {
+	font-family: 'Archivo';
+	src: url('@fontsource-variable/roboto-flex/files/roboto-flex-cyrillic-wdth-normal.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-stretch: 62% 125%;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+	color-scheme: dark;
+	--bg: #be161e;
+	--ink: #ffffff;
+	/* Headlines, buttons, and whatever says yes. */
+	--accent: var(--ink);
+	--ink-soft: rgb(255 255 255 / 0.86);
+	--ink-faint: rgb(255 255 255 / 0.32);
+	--well: rgb(70 4 8 / 0.42);
+	--sticker: #ffe27a;
+	--sticker-ink: #6e0a0f;
+	--vinyl: #141416;
+	--groove: #24212a;
+	--arm: #f1eae8;
+	--arm-dark: #cfc4c2;
+
+	--gutter: clamp(18px, 5vw, 48px);
+	--column: 40rem;
+	--inset: clamp(0px, 7vw - 32px, 120px);
+}
+
+/* Dark theme: follows the system, unless the header button picked one (data-theme on <html>). */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--bg: #2a0709;
+		--ink: #fff1ef;
+		--ink-soft: rgb(255 241 239 / 0.78);
+		--ink-faint: rgb(255 241 239 / 0.22);
+		--well: rgb(0 0 0 / 0.36);
+		--sticker-ink: #2a0709;
+		--vinyl: #070607;
+		--groove: #191519;
+		--arm: #d9cdca;
+		--arm-dark: #a8999a;
+	}
+}
+
+:root[data-theme='dark'] {
+	--bg: #2a0709;
+	--ink: #fff1ef;
+	--ink-soft: rgb(255 241 239 / 0.78);
+	--ink-faint: rgb(255 241 239 / 0.22);
+	--well: rgb(0 0 0 / 0.36);
+	--sticker-ink: #2a0709;
+	--vinyl: #070607;
+	--groove: #191519;
+	--arm: #d9cdca;
+	--arm-dark: #a8999a;
+}
+
+/* White: the red moves from the ground to the words. */
+:root[data-theme='white'] {
+	color-scheme: light;
+	--bg: #ffffff;
+	--ink: #230508;
+	--accent: #be161e;
+	--ink-soft: rgb(35 5 8 / 0.76);
+	--ink-faint: rgb(35 5 8 / 0.2);
+	--well: rgb(190 22 30 / 0.07);
+	--arm: #d3cac7;
+	--arm-dark: #958b89;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	scrollbar-color: var(--ink-faint) transparent;
+}
+
+body {
+	margin: 0;
+	overflow-x: clip;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: 'Archivo', system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+h1,
+h2 {
+	color: var(--accent);
+	font-stretch: 125%;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: clamp(2.5rem, 5.4vw + 0.75rem, 5.25rem);
+	font-weight: 820;
+	line-height: 0.97;
+	letter-spacing: -0.035em;
+}
+
+h2 {
+	font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.75rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+}
+
+h3 {
+	font-size: 1.1875rem;
+	font-weight: 760;
+	font-stretch: 112%;
+	line-height: 1.25;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+/* Long compound words, in German and Danish above all. */
+h1,
+h2 {
+	hyphens: manual;
+	overflow-wrap: break-word;
+}
+
+/* Chinese characters fill their square: they need air, and no tightening. */
+:lang(zh) :is(h1, h2, h3) {
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0;
+	/* Lines end at the punctuation, never inside a word. */
+	word-break: keep-all;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	text-decoration-thickness: 0.14em;
+}
+
+code {
+	font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+	font-size: 0.92em;
+}
+
+:focus-visible {
+	outline: 3px solid var(--sticker);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Every page: one column on the left, the record on the right. */
+.page {
+	position: relative;
+	padding-inline: calc(var(--gutter) + var(--inset)) var(--gutter);
+	/* The record under the empty side of the page stays within reach of the pointer. */
+	pointer-events: none;
+}
+
+.page > * {
+	pointer-events: auto;
+}
+
+.page > :not(.deck) {
+	position: relative;
+	z-index: 1;
+}
+
+.column {
+	max-width: var(--column);
+}
+
+.lead {
+	font-size: clamp(1.125rem, 0.4vw + 1rem, 1.3125rem);
+	line-height: 1.5;
+}
+
+.soft {
+	color: var(--ink-soft);
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 28px;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--bg);
+	font-weight: 700;
+	font-stretch: 112%;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.button:hover {
+	background: var(--sticker);
+	color: var(--sticker-ink);
+}
+
+@media (max-width: 1099px) {
+	.page {
+		padding-inline: var(--gutter);
+	}
+}

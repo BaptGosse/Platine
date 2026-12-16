@@ -1,0 +1,5 @@
+node_modules/
+.svelte-kit/
+build/
+# Test reports read at build time (`make site-data`, or the artifacts of the CI)
+data/

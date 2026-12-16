@@ -29,7 +29,7 @@ endif
 
 .DEFAULT_GOAL := help
 .PHONY: help install dev test test-network test-js lint fmt typecheck check update-ytdlp \
-	    coverage coverage-python coverage-js coverage-badges \
+	    coverage coverage-python coverage-js coverage-badges site site-data site-dev \
 	    image run up down logs push scan scan-image version helm-lint helm-template helm-install
 
 help: ## Show this help
@@ -103,6 +103,20 @@ coverage: ## Python + JS coverage with HTML reports and badges (target: 100 %)
 	echo "  $(COV)/python/html/index.html"; \
 	echo "  $(COV)/js/html/index.html"; \
 	exit $$status
+
+# --- Website -----------------------------------------------------------------
+
+site-data: ## Run the tests and give their results to the tests page of the website
+	mkdir -p site/data/python site/data/js
+	$(UV) run pytest --junitxml=site/data/python/junit.xml --cov --cov-report=lcov:site/data/python/lcov.info
+	$(DENO) test --junit-path=site/data/js/junit.xml --coverage=site/data/js/raw tests/js
+	$(DENO) coverage site/data/js/raw $(JS_COV) --lcov --output=site/data/js/lcov.info
+
+site-dev: ## Run the website with auto-reload (needs Bun)
+	cd site && bun install && bun run dev
+
+site: ## Check and build the website in site/build (needs Bun)
+	cd site && bun install --frozen-lockfile && bun run check && bun test && bun run build
 
 # --- Container ---------------------------------------------------------------
 

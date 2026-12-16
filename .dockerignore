@@ -17,6 +17,8 @@ htmlcov
 tests
 scripts
 charts
+site
+.worktrees
 Makefile
 compose.yaml
 cookies.txt

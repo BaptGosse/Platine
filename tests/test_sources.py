@@ -15,7 +15,7 @@ from tests.conftest import FakeYoutubeDL, video_info
         ("https://youtu.be/x", "YouTube"),
         ("https://music.youtube.com/watch?v=x", "YouTube Music"),
         ("https://soundcloud.com/elektronomia/elektronomia-sky-high", "SoundCloud"),
-        ("https://daftpunk.bandcamp.com/album/x", "Bandcamp"),
+        ("https://artist.bandcamp.com/album/x", "Bandcamp"),
         ("https://www.radiofrance.fr/emission", "radiofrance.fr"),
         ("file:///etc/passwd", "Link"),
     ],

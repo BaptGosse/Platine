@@ -1,0 +1,384 @@
+{
+	"chrome": {
+		"skip": "Gå til indholdet",
+		"main": "Hovedmenu",
+		"more": "Mere",
+		"home": "Forside",
+		"install": "Installation",
+		"tests": "Tests",
+		"source": "Kildekode",
+		"legal": "DMCA og juridisk information",
+		"rights": "Konverter kun indhold, du har rettighederne til.",
+		"licence": "Fri software under MIT-licensen.",
+		"choose": "Sprog",
+		"theme": "Tema",
+		"themes": {
+			"red": "Rødt",
+			"white": "Hvidt",
+			"dark": "Mørkt"
+		}
+	},
+	"copy": {
+		"button": "Kopiér kommandoen",
+		"done": "Kopieret",
+		"failed": "Kopieringen mislykkedes"
+	},
+	"home": {
+		"title": "Indsæt et link, få MP3'en",
+		"description": "Platine er en gratis webapp, du selv kører. Den gør et link fra YouTube, SoundCloud, Bandcamp og hundredvis af andre sider til en MP3 på 320 kbps med titel, kunstner og cover.",
+		"heading": "Indsæt et link, få MP3'en.",
+		"lead": "Platine er en lille webapp, der kører på din egen maskine. Giv den et link fra YouTube, SoundCloud, Bandcamp eller hundredvis af andre sider, til ét nummer eller en hel playliste. Du får MP3-filer på 320 kbps tilbage med titel, kunstner og cover.",
+		"install": "Installer Platine",
+		"source": "Se kildekoden",
+		"hint": "Tag fat i pladen for at bevæge dig rundt på siden.",
+		"app": {
+			"heading": "Hvert nummer er en plade",
+			"body": "Den drejer rundt under konverteringen, og ringen omkring den fyldes op undervejs. Et enkelt nummer gemmer sig selv, så snart det er klart, en playliste kommer som én zip-fil. Du kan lukke fanen, din liste er der stadig.",
+			"desktop": "Platine på en computer: en playliste bliver konverteret, mens pladerne drejer rundt",
+			"phone": "Platine på en telefon: to numre klar til at blive gemt"
+		},
+		"sources": {
+			"heading": "Hvad du kan indsætte",
+			"list": [
+				{
+					"name": "YouTube",
+					"body": "Videoer og playlister."
+				},
+				{
+					"name": "YouTube Music",
+					"body": "Numre, album og playlister."
+				},
+				{
+					"name": "SoundCloud",
+					"body": "Numre og sets."
+				},
+				{
+					"name": "Bandcamp",
+					"body": "Numre og album."
+				},
+				{
+					"name": "Spotify",
+					"body": "Numre, album og playlister. Spotifys egen lyd er låst: Platine læser oplysningerne dér og finder den samme optagelse på YouTube Music."
+				}
+			],
+			"rest": "Og de hundredvis af andre sider",
+			"restLink": "som yt-dlp understøtter"
+		},
+		"file": {
+			"heading": "En fil, du kan beholde",
+			"body": "Oplysningerne og coveret er skrevet ind i selve MP3-filen, så den havner det rigtige sted i dit musikbibliotek.",
+			"caption": "Elektronomia - Sky High.mp3",
+			"fields": [
+				[
+					"Titel",
+					"Sky High"
+				],
+				[
+					"Kunstner",
+					"Elektronomia"
+				],
+				[
+					"Album",
+					"Top 50 NCS"
+				],
+				[
+					"Nummer",
+					"15"
+				],
+				[
+					"År",
+					"2018"
+				],
+				[
+					"Cover",
+					"inkluderet"
+				],
+				[
+					"Længde",
+					"3:56"
+				],
+				[
+					"Bitrate",
+					"320 kbps"
+				],
+				[
+					"Størrelse",
+					"9,6 MB"
+				]
+			],
+			"honest": "Hvad 320 kbps betyder her: YouTube streamer med 130 til 160 kbps og SoundCloud med 128. Når man konverterer med 320, mister man ikke mere undervejs. Det kan ikke give tilbage, hvad kilden aldrig havde."
+		},
+		"yours": {
+			"heading": "Det kører hos dig",
+			"list": [
+				[
+					"Ingen konto",
+					"Der er intet at oprette, og Platine rapporterer ikke til nogen."
+				],
+				[
+					"Intet hober sig op",
+					"Hver MP3 slettes en time efter konverteringen. Du kan ændre tidsrummet."
+				],
+				[
+					"På din telefon",
+					"Installer den fra browseren. På Android dukker den derefter op, når du deler et nummer."
+				],
+				[
+					"I terminalen",
+					"Kommandoen platine download gør det samme, med statuslinjer og det hele."
+				],
+				[
+					"På en server",
+					"En skrivebeskyttet container, et Helm-chart og en adgangskode, hvis du vil have en."
+				],
+				[
+					"På to sprog",
+					"Fransk og engelsk, i rødt eller i mørkt."
+				]
+			]
+		},
+		"tests": {
+			"count": {
+				"one": "{count} test før hver udgivelse",
+				"other": "{count} tests før hver udgivelse"
+			},
+			"none": "Testet før hver udgivelse",
+			"body": "Intet udgives, før alle består, med hver eneste kodelinje dækket og ingen alvorlig kendt fejl, som en opdatering af afhængighederne ville rette.",
+			"link": "Se de seneste resultater"
+		},
+		"end": {
+			"heading": "Læg pladen på",
+			"body": "Én kommando, og åbn så localhost:8320 i din browser.",
+			"link": "Andre måder at installere den på"
+		}
+	},
+	"install": {
+		"title": "Installation",
+		"description": "Kør Platine på din computer, på en server eller på Kubernetes, og indstil den.",
+		"heading": "Installer Platine",
+		"lead": "Den hurtigste vej er containeren, med Podman eller Docker. Den indeholder alt, Platine har brug for, FFmpeg inklusive.",
+		"container": {
+			"heading": "På din computer",
+			"body": "Åbn derefter http://localhost:8320. Platine svarer kun din egen maskine og glemmer alt, når den stopper.",
+			"docker": "Med Docker skal du erstatte podman med docker."
+		},
+		"keep": {
+			"heading": "Lad den køre",
+			"body": "Repositoriet indeholder en Compose-fil: Platine starter i baggrunden og starter igen af sig selv.",
+			"after": "make down stopper den, make logs følger, hvad den laver. Med Docker bruger du make up CONTAINER=docker."
+		},
+		"terminal": {
+			"heading": "I terminalen",
+			"body": "Til kommandolinjen alene skal du bruge FFmpeg og uv. Giv den lige så mange links, du vil."
+		},
+		"phone": {
+			"heading": "På din telefon",
+			"body": "Når Platine serveres over HTTPS, tilbyder browseren at installere den som en app. På Android kommer den så med i delemenuen: del et nummer fra en anden app, og konverteringen går i gang. På en computer gør et bogmærke nederst på siden det samme med ét klik."
+		},
+		"kubernetes": {
+			"heading": "På Kubernetes",
+			"body": "Chartet tilbyder en Ingress eller en Gateway API-rute, en netværkspolitik, der blokerer interne adresser, og Prometheus-metrikker. Behold ét enkelt replika: konverteringerne ligger i hukommelsen."
+		},
+		"warning": {
+			"heading": "Hold den for dig selv",
+			"body": "Så snart Platine kan nås fra internettet, skal du sætte en adgangskode med PLATINE_AUTH_PASSWORD eller auth.enabled i chartet. Et konverteringssite, der er åbent for alle, er netop det, rettighedshaverne går efter."
+		},
+		"settings": {
+			"heading": "Indstillinger",
+			"body": "Det er alle valgfrie miljøvariabler.",
+			"columns": [
+				"Variabel",
+				"Standard",
+				"Hvad den gør"
+			],
+			"none": "ingen",
+			"list": [
+				[
+					"PLATINE_MAX_CONCURRENT",
+					"3",
+					"Konverteringer, der kører samtidig"
+				],
+				[
+					"PLATINE_FILE_TTL",
+					"3600",
+					"Sekunder, før en færdig MP3 slettes"
+				],
+				[
+					"PLATINE_MAX_PLAYLIST_ITEMS",
+					"100",
+					"Flest numre hentet fra en playliste eller et album"
+				],
+				[
+					"PLATINE_MAX_QUEUED",
+					"500",
+					"Flest ventende konverteringer, før Platine afviser nye"
+				],
+				[
+					"PLATINE_AUTH_PASSWORD",
+					"",
+					"Adgangskode, der kræves på hver side"
+				],
+				[
+					"PLATINE_AUTH_USERNAME",
+					"platine",
+					"Tilhørende brugernavn"
+				],
+				[
+					"PLATINE_COOKIES_FILE",
+					"",
+					"cookies.txt-fil til det, der kræver login"
+				],
+				[
+					"PLATINE_PROXY",
+					"",
+					"Proxy brugt til alle udgående forespørgsler"
+				],
+				[
+					"PLATINE_WORKDIR",
+					"/tmp/platine",
+					"Mappe, hvor konverteringerne foregår"
+				]
+			]
+		},
+		"broken": {
+			"heading": "Når en side holder op med at virke",
+			"body": "Sider ændrer sig ofte, og yt-dlp følger med. Hent først det nyeste image. Hvis YouTube kræver, at din server beviser, at den ikke er en robot, så giv Platine cookies fra en browser, der er logget ind, eller en proxy."
+		}
+	},
+	"tests": {
+		"title": "Tests",
+		"description": "Resultater fra den seneste kørsel af Platines tests: hver enkelt test, kodens dækning og de kontroller, der laves før hver udgivelse.",
+		"heading": {
+			"none": "Ingen test er kørt endnu",
+			"failed": "{failed} af {total} tests fejlede",
+			"some": "{passed} af {total} tests bestået",
+			"all": "{total} tests, alle bestået"
+		},
+		"lead": "Før en plade kommer i handlen, sender trykkeriet et eksemplar med blank etiket, som skal høres fra start til slut. Det er Platines testpresning: hver rille er en test, og hele pladen afspilles igen ved hver ændring.",
+		"last": "Senest afspillet den",
+		"commit": "commit",
+		"log": "fuld log",
+		"label": "Testpresning",
+		"count": {
+			"one": "{count} test",
+			"other": "{count} tests"
+		},
+		"record": "En plade med {files} numre, ét for hver testfil, og {total} riller, én for hver test.",
+		"outcomes": {
+			"passed": "Bestået",
+			"failed": "Fejlet",
+			"skipped": "Sprunget over"
+		},
+		"point": "Peg på en rille for at se dens navn.",
+		"checks": {
+			"heading": "Før nålen sænkes",
+			"list": {
+				"ruff": [
+					"Stil",
+					"Ruff"
+				],
+				"mypy": [
+					"Typer",
+					"mypy"
+				],
+				"pylint": [
+					"Kodekvalitet",
+					"Pylint, 10 ud af 10 kræves"
+				],
+				"python": [
+					"Server og kommandolinje",
+					"pytest"
+				],
+				"js": [
+					"Brugerflade",
+					"Deno"
+				],
+				"coverage": [
+					"Hver linje dækket",
+					"lcov"
+				],
+				"security": [
+					"Kendte fejl og lækkede hemmeligheder",
+					"Trivy"
+				],
+				"helm": [
+					"Kubernetes-chart",
+					"Helm og kubeconform"
+				]
+			},
+			"results": {
+				"success": "Bestået",
+				"failure": "Fejlet",
+				"other": "Ikke kørt"
+			}
+		},
+		"sides": {
+			"python": "Side A, serveren",
+			"js": "Side B, brugerfladen"
+		},
+		"names": "Testnavnene er på engelsk, ligesom koden.",
+		"coverage": {
+			"heading": "Dækning",
+			"body": "Den del af koden, som testene gennemløber. Under 100 % udgives intet.",
+			"columns": [
+				"Fil",
+				"Linjer",
+				"Grene",
+				"Funktioner"
+			],
+			"python": "Linje for linje, serveren",
+			"js": "Linje for linje, brugerfladen"
+		},
+		"history": {
+			"heading": "Seneste pressinger",
+			"success": "bestået",
+			"failure": "fejlet",
+			"other": "stoppet"
+		}
+	},
+	"legal": {
+		"ttl": "1 time",
+		"site": {
+			"title": "Dette websted",
+			"body": "Det udgives af {publisher} og hostes af {host}. Det sætter ingen cookies og måler ingenting: dit tema og dit sprog bliver i din browser. GitHub registrerer de besøgendes IP-adresser af hensyn til sikkerheden."
+		},
+		"notice": {
+			"title": "DMCA og juridisk information",
+			"intro": "Platine er gratis open source-software, som enhver kan køre på sin egen computer eller server. Den konverterer til MP3 de links, brugeren indsender, og kun til denne bruger.",
+			"hosting": {
+				"title": "Intet indhold hostes",
+				"body": "Platine hoster, indekserer, deler og udgiver hverken lyd eller video. Den har intet katalog og ingen søgemaskine: den konverterer kun de links, brugeren indsender. Hver fil oprettes på instansens server, kun til den, der bad om den, og slettes {{ttl}} efter konverteringen."
+			},
+			"privateCopy": {
+				"title": "Undtagelsen for privatkopiering",
+				"body": "I Frankrig giver undtagelsen for privatkopiering (artikel L122-5 i den franske lov om intellektuel ejendomsret) dig lov til at kopiere et værk til udelukkende privat brug, mod en privatkopieringsafgift på lagringsmedier. Den dækker kopier lavet fra en lovlig kilde og beholdt til eget brug, og den tillader ikke at omgå en teknisk beskyttelsesforanstaltning (DRM). Mange andre lande har en lignende undtagelse med hver sine betingelser, og nogle har ingen: tjek den lovgivning, der gælder, hvor du bor."
+			},
+			"lawful": {
+				"title": "En lovlig brug",
+				"body": "Platine tilbyder intet indhold, stiller intet til rådighed for offentligheden og afviser DRM-beskyttede medier. Den kan bruges lovligt, til indhold du har rettighederne til, eller inden for rammerne af undtagelsen for privatkopiering, hvor den findes. Om en kopi er lovlig, afhænger af dens kilde og af lovgivningen i dit land."
+			},
+			"responsibility": {
+				"title": "Dit ansvar",
+				"body": "Du alene vælger, hvad du konverterer, og du hæfter for det. Download kun indhold, du har rettighederne til: dine egne værker, indhold hvis licens tillader det, eller en personlig kopi af et værk, du lovligt ejer, for eksempel en plade, du har købt, hvor loven tillader det. Platines forfattere er ikke ansvarlige for, hvordan den bruges."
+			},
+			"noIncitement": {
+				"title": "Ingen tilskyndelse",
+				"body": "Platine opfordrer ikke nogen til at downloade indhold uden rettighedshavernes tilladelse og fremmer ingen beskyttede værker. Mange sider, herunder YouTube og Spotify, forbyder også downloads i deres vilkår."
+			},
+			"takedown": {
+				"title": "DMCA og anmodninger om fjernelse",
+				"body": "Da Platine ikke gemmer nogen fil længere end {{ttl}} og ikke udgiver noget, er der intet at fjerne for projektet. Hver Platine-instans er uafhængig og drives af den, der har installeret den: hvis du mener, at en af dem krænker dine rettigheder, så kontakt den person eller virksomhed, der driver den."
+			},
+			"license": {
+				"title": "Licens",
+				"body": "Platine udgives under MIT-licensen og leveres, som den er, uden nogen form for garanti."
+			},
+			"note": "Denne side opsummerer de juridiske rammer, som vi forstår dem. Den er ikke juridisk rådgivning."
+		}
+	},
+	"missing": {
+		"title": "Siden blev ikke fundet",
+		"body": "Siden findes ikke, eller findes ikke længere.",
+		"link": "Tilbage til forsiden"
+	}
+}

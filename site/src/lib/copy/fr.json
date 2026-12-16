@@ -1,0 +1,353 @@
+{
+	"chrome": {
+		"skip": "Aller au contenu",
+		"main": "Principal",
+		"more": "Plus",
+		"home": "Accueil",
+		"install": "Installer",
+		"tests": "Tests",
+		"source": "Code source",
+		"legal": "DMCA et mentions légales",
+		"rights": "Ne convertis que des contenus dont tu as les droits.",
+		"licence": "Logiciel libre sous licence MIT.",
+		"choose": "Langue",
+		"theme": "Thème",
+		"themes": {
+			"red": "Rouge",
+			"white": "Blanc",
+			"dark": "Sombre"
+		}
+	},
+	"copy": {
+		"button": "Copier la commande",
+		"done": "Copié",
+		"failed": "La copie a échoué"
+	},
+	"home": {
+		"title": "Colle un lien, récupère le MP3",
+		"description": "Platine est une application web libre que tu fais tourner chez toi. Elle transforme un lien YouTube, SoundCloud, Bandcamp et des centaines d'autres sites en MP3 320 kbps avec titre, artiste et pochette.",
+		"heading": "Colle un lien, récupère le MP3.",
+		"lead": "Platine est une petite application web qui tourne sur ta machine. Donne-lui un lien YouTube, SoundCloud, Bandcamp ou de centaines d'autres sites, pour un morceau ou toute une playlist. Elle te rend des MP3 en 320 kbps, avec le titre, l'artiste et la pochette.",
+		"install": "Installer Platine",
+		"source": "Voir le code source",
+		"hint": "Attrape le disque pour avancer dans la page.",
+		"app": {
+			"heading": "Chaque morceau est un disque",
+			"body": "Il tourne pendant la conversion, et l'anneau autour se remplit au fur et à mesure. Un morceau seul s'enregistre dès qu'il est prêt, une playlist arrive en un seul zip. Tu peux fermer l'onglet, ta liste sera encore là.",
+			"desktop": "Platine sur un ordinateur : une playlist en cours de conversion, avec les disques qui tournent",
+			"phone": "Platine sur un téléphone : deux morceaux prêts à enregistrer"
+		},
+		"sources": {
+			"heading": "Ce que tu peux coller",
+			"list": [
+				{
+					"name": "YouTube",
+					"body": "Vidéos et playlists."
+				},
+				{
+					"name": "YouTube Music",
+					"body": "Morceaux, albums et playlists."
+				},
+				{
+					"name": "SoundCloud",
+					"body": "Morceaux et sets."
+				},
+				{
+					"name": "Bandcamp",
+					"body": "Morceaux et albums."
+				},
+				{
+					"name": "Spotify",
+					"body": "Morceaux, albums et playlists. Le son de Spotify est verrouillé : Platine y lit les infos, puis retrouve le même enregistrement sur YouTube Music."
+				}
+			],
+			"rest": "Et les centaines d'autres sites",
+			"restLink": "que yt-dlp connaît"
+		},
+		"file": {
+			"heading": "Un fichier à garder",
+			"body": "Les infos et la pochette sont écrites dans le MP3 : il se range tout seul au bon endroit dans ta bibliothèque.",
+			"caption": "Elektronomia - Sky High.mp3",
+			"fields": [
+				[
+					"Titre",
+					"Sky High"
+				],
+				[
+					"Artiste",
+					"Elektronomia"
+				],
+				[
+					"Album",
+					"Top 50 NCS"
+				],
+				[
+					"Piste",
+					"15"
+				],
+				[
+					"Année",
+					"2018"
+				],
+				[
+					"Pochette",
+					"incluse"
+				],
+				[
+					"Durée",
+					"3:56"
+				],
+				[
+					"Débit",
+					"320 kbps"
+				],
+				[
+					"Taille",
+					"9,6 Mo"
+				]
+			],
+			"honest": "Ce que veut dire 320 kbps ici : YouTube diffuse entre 130 et 160 kbps, SoundCloud à 128. Convertir en 320 évite de perdre encore en route. Ça ne rend pas ce que la source n'a jamais eu."
+		},
+		"yours": {
+			"heading": "Ça tourne chez toi",
+			"list": [
+				[
+					"Pas de compte",
+					"Aucune inscription, et Platine ne rapporte rien à personne."
+				],
+				[
+					"Rien ne s'entasse",
+					"Chaque MP3 est supprimé une heure après sa conversion. Tu peux changer le délai."
+				],
+				[
+					"Sur ton téléphone",
+					"Installe-la depuis le navigateur. Sur Android, elle apparaît ensuite quand tu partages un morceau."
+				],
+				[
+					"Dans le terminal",
+					"La commande platine download fait le même travail, barres de progression comprises."
+				],
+				[
+					"Sur un serveur",
+					"Un conteneur en lecture seule, un chart Helm, et un mot de passe si tu en veux un."
+				],
+				[
+					"En deux langues",
+					"Français et anglais, en rouge ou en sombre."
+				]
+			]
+		},
+		"tests": {
+			"count": {
+				"one": "{count} test avant chaque version",
+				"many": "{count} de tests avant chaque version",
+				"other": "{count} tests avant chaque version"
+			},
+			"none": "Testée avant chaque version",
+			"body": "Rien ne sort tant qu'ils ne passent pas tous, avec chaque ligne du code couverte, et aucune faille grave connue qu'une mise à jour des dépendances corrigerait.",
+			"link": "Voir les derniers résultats"
+		},
+		"end": {
+			"heading": "Pose le disque",
+			"body": "Une commande, puis ouvre localhost:8320 dans ton navigateur.",
+			"link": "Les autres façons de l'installer"
+		}
+	},
+	"install": {
+		"title": "Installer",
+		"description": "Faire tourner Platine sur ton ordinateur, sur un serveur ou sur Kubernetes, et la régler.",
+		"heading": "Installer Platine",
+		"lead": "Le plus rapide, c'est le conteneur, avec Podman ou Docker. Il contient tout ce qu'il faut, FFmpeg compris.",
+		"container": {
+			"heading": "Sur ton ordinateur",
+			"body": "Ouvre ensuite http://localhost:8320. Platine ne répond qu'à ta machine, et oublie tout quand elle s'arrête.",
+			"docker": "Avec Docker, remplace podman par docker."
+		},
+		"keep": {
+			"heading": "La laisser tourner",
+			"body": "Le dépôt contient un fichier Compose : Platine démarre en arrière-plan, et redémarre toute seule.",
+			"after": "make down l'arrête, make logs suit ce qu'elle fait. Avec Docker : make up CONTAINER=docker."
+		},
+		"terminal": {
+			"heading": "Dans le terminal",
+			"body": "Pour la ligne de commande seule, il te faut FFmpeg et uv. Donne-lui autant de liens que tu veux."
+		},
+		"phone": {
+			"heading": "Sur ton téléphone",
+			"body": "Une fois Platine servie en HTTPS, le navigateur propose de l'installer comme une application. Sur Android, elle rejoint alors le menu de partage : partage un morceau depuis une autre application et sa conversion démarre. Sur un ordinateur, un favori en bas de la page fait la même chose en un clic."
+		},
+		"kubernetes": {
+			"heading": "Sur Kubernetes",
+			"body": "Le chart propose un Ingress ou une route Gateway API, une règle réseau qui bloque les adresses internes, et des métriques Prometheus. Garde un seul réplica : les conversions vivent en mémoire."
+		},
+		"warning": {
+			"heading": "Garde-la pour toi",
+			"body": "Dès que Platine est accessible depuis Internet, mets un mot de passe avec PLATINE_AUTH_PASSWORD, ou auth.enabled dans le chart. Un site de conversion ouvert à tous, c'est ce que visent les ayants droit."
+		},
+		"settings": {
+			"heading": "Réglages",
+			"body": "Ce sont des variables d'environnement, toutes facultatives.",
+			"columns": [
+				"Variable",
+				"Défaut",
+				"Ce qu'elle règle"
+			],
+			"none": "aucun",
+			"list": [
+				[
+					"PLATINE_MAX_CONCURRENT",
+					"3",
+					"Conversions en même temps"
+				],
+				[
+					"PLATINE_FILE_TTL",
+					"3600",
+					"Secondes avant la suppression d'un MP3 terminé"
+				],
+				[
+					"PLATINE_MAX_PLAYLIST_ITEMS",
+					"100",
+					"Morceaux pris au plus dans une playlist ou un album"
+				],
+				[
+					"PLATINE_MAX_QUEUED",
+					"500",
+					"Conversions en attente au plus, avant d'en refuser de nouvelles"
+				],
+				[
+					"PLATINE_AUTH_PASSWORD",
+					"",
+					"Mot de passe demandé sur toutes les pages"
+				],
+				[
+					"PLATINE_AUTH_USERNAME",
+					"platine",
+					"Nom d'utilisateur qui va avec"
+				],
+				[
+					"PLATINE_COOKIES_FILE",
+					"",
+					"Fichier cookies.txt, pour ce qui demande d'être connecté"
+				],
+				[
+					"PLATINE_PROXY",
+					"",
+					"Proxy utilisé pour toutes les requêtes sortantes"
+				],
+				[
+					"PLATINE_WORKDIR",
+					"/tmp/platine",
+					"Dossier où se font les conversions"
+				]
+			]
+		},
+		"broken": {
+			"heading": "Quand un site ne marche plus",
+			"body": "Les sites changent souvent, et yt-dlp suit. Récupère d'abord la dernière image. Si YouTube demande à ton serveur de prouver qu'il n'est pas un robot, donne à Platine les cookies d'un navigateur connecté, ou un proxy."
+		}
+	},
+	"tests": {
+		"title": "Tests",
+		"description": "Résultats de la dernière exécution des tests de Platine : chaque test, la couverture du code et les vérifications faites avant chaque version.",
+		"heading": {
+			"none": "Aucun test n'a encore tourné",
+			"failed": "{failed} tests en échec sur {total}",
+			"some": "{passed} tests réussis sur {total}",
+			"all": "{total} tests, tous réussis"
+		},
+		"lead": "Avant de mettre un disque en vente, l'usine envoie un exemplaire à l'étiquette blanche, à écouter du début à la fin. Voici celui de Platine : chaque sillon est un test, et le disque entier est rejoué à chaque changement.",
+		"last": "Dernière écoute le",
+		"commit": "commit",
+		"log": "journal complet",
+		"label": "Test pressing",
+		"count": {
+			"one": "{count} test",
+			"many": "{count} de tests",
+			"other": "{count} tests"
+		},
+		"record": "Un disque de {files} pistes, une par fichier de tests, et de {total} sillons, un par test.",
+		"outcomes": {
+			"passed": "Réussi",
+			"failed": "Échoué",
+			"skipped": "Ignoré"
+		},
+		"point": "Passe sur un sillon pour lire son nom.",
+		"checks": {
+			"heading": "Avant de poser le diamant",
+			"list": {
+				"ruff": [
+					"Style",
+					"Ruff"
+				],
+				"mypy": [
+					"Types",
+					"mypy"
+				],
+				"pylint": [
+					"Qualité du code",
+					"Pylint, 10 sur 10 exigé"
+				],
+				"python": [
+					"Serveur et ligne de commande",
+					"pytest"
+				],
+				"js": [
+					"Interface",
+					"Deno"
+				],
+				"coverage": [
+					"Chaque ligne couverte",
+					"lcov"
+				],
+				"security": [
+					"Failles connues et secrets oubliés",
+					"Trivy"
+				],
+				"helm": [
+					"Chart Kubernetes",
+					"Helm et kubeconform"
+				]
+			},
+			"results": {
+				"success": "Réussi",
+				"failure": "Échoué",
+				"other": "Pas lancé"
+			}
+		},
+		"sides": {
+			"python": "Face A, le serveur",
+			"js": "Face B, l'interface"
+		},
+		"names": "Les noms des tests sont en anglais, comme le code.",
+		"coverage": {
+			"heading": "Couverture",
+			"body": "La part du code que les tests parcourent. En dessous de 100 %, rien ne sort.",
+			"columns": [
+				"Fichier",
+				"Lignes",
+				"Branches",
+				"Fonctions"
+			],
+			"python": "Ligne par ligne, le serveur",
+			"js": "Ligne par ligne, l'interface"
+		},
+		"history": {
+			"heading": "Derniers pressages",
+			"success": "réussi",
+			"failure": "échoué",
+			"other": "arrêté"
+		}
+	},
+	"legal": {
+		"ttl": "1 h",
+		"site": {
+			"title": "Ce site",
+			"body": "Il est édité par {publisher}, et hébergé par {host}. Il ne dépose aucun cookie et ne mesure rien : ton thème et ta langue restent dans ton navigateur. GitHub enregistre l'adresse IP des visiteurs, pour la sécurité."
+		}
+	},
+	"missing": {
+		"title": "Page introuvable",
+		"body": "Cette page n'existe pas, ou plus.",
+		"link": "Retour à l'accueil"
+	}
+}

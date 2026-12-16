@@ -1,0 +1,12 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"allowImportingTsExtensions": true,
+		"types": ["$app/types", "bun"],
+		"paths": { "$platine/*": ["../platine/static/*"] }
+	},
+	"include": ["src", "tests", "vite.config.ts"]
+}

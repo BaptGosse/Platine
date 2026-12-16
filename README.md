@@ -6,6 +6,8 @@
 YouTube, YouTube Music, SoundCloud, Spotify, Bandcamp and hundreds of other sites,
 as 320 kbps MP3 files with title, artist, album and cover.</p>
 
+<p align="center"><a href="https://platine.baptgosse.eu"><b>platine.baptgosse.eu</b></a></p>
+
 <p align="center">
   <a href="https://github.com/BaptGosse/Platine/actions/workflows/ci.yml"><img src="https://github.com/BaptGosse/Platine/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://baptgosse.github.io/Platine/python/html/"><img src="https://baptgosse.github.io/Platine/badges/python.svg" alt="Python coverage"></a>
@@ -114,6 +116,16 @@ Every frontend library is vendored in `platine/static/vendor/` with its license:
 | [![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=trivy&logoColor=white)](https://trivy.dev) | known CVEs in the dependencies and the image, leaked secrets, Dockerfile and chart misconfigurations | [Apache-2.0](https://github.com/aquasecurity/trivy/blob/main/LICENSE) |
 | [![pre-commit](https://img.shields.io/badge/pre--commit-FAB040?style=for-the-badge&logo=precommit&logoColor=black)](https://pre-commit.com) | the same checks before each commit | [MIT](https://github.com/pre-commit/pre-commit/blob/main/LICENSE) |
 
+### Website
+
+| Tool | Used for | License |
+| --- | --- | --- |
+| [![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=for-the-badge&logo=svelte&logoColor=white)](https://svelte.dev/docs/kit) | static pages in nine languages | [MIT](https://github.com/sveltejs/kit/blob/main/LICENSE) |
+| [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev) | build, with the screenshots resized for each screen | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) |
+| [![Bun](https://img.shields.io/badge/Bun-14151A?style=for-the-badge&logo=bun&logoColor=white)](https://bun.sh) | dependencies, scripts and tests | [MIT](https://github.com/oven-sh/bun/blob/main/LICENSE.md) |
+| [![Roboto Flex](https://img.shields.io/badge/Roboto%20Flex-4285F4?style=for-the-badge&logo=googlefonts&logoColor=white)](https://github.com/googlefonts/roboto-flex) | Cyrillic letters, which Archivo does not have | [OFL-1.1](https://github.com/googlefonts/roboto-flex/blob/main/OFL.txt) |
+| [![fast-xml-parser](https://img.shields.io/badge/fast--xml--parser-4C1?style=for-the-badge&logo=npm&logoColor=white)](https://github.com/NaturalIntelligence/fast-xml-parser) | reads the test reports shown on the tests page | [MIT](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/LICENSE) |
+
 ### Delivery
 
 | Tool | Used for | License |
@@ -207,6 +219,8 @@ Every push on `main` that passes CI is a release, numbered automatically: the la
 - the `v2.0.2` tag and its [GitHub release](https://github.com/BaptGosse/Platine/releases), with the changes,
   the chart package and the SBOM of the image (CycloneDX).
 
+A push that only changes `site/` publishes the website, and no new version of Platine.
+
 For a new minor or major version, run `make version VERSION=2.1.0` and commit: the next push on `main`
 releases 2.1.0, then 2.1.1 and so on. The version is stamped at build time, CI never commits.
 
@@ -237,6 +251,7 @@ make coverage           # HTML reports and badges in coverage/
 make test-network       # real YouTube, SoundCloud and Spotify conversions (slow)
 make scan               # Trivy: dependencies, secrets, Dockerfile and chart
 make scan-image         # Trivy: the built image (Debian packages, Python packages, secrets)
+make site-data site-dev # the website, with the results of the tests of this copy (needs Bun)
 make fmt                # fixes the style
 ```
 
@@ -250,7 +265,8 @@ make fmt                # fixes the style
   finding is listed with its reason in `.trivyignore` and `trivy-secret.yaml`. The image is built in two stages, so
   the compiler and uv stay out of it, drops pip and applies the Debian security updates at build time.
 - **CI**: every push runs all of the above, validates the chart with kubeconform, sends every issue Trivy can
-  see a fix for to the GitHub Security tab, publishes the coverage reports to <https://baptgosse.github.io/Platine/>, and
+  see a fix for to the GitHub Security tab, publishes the
+  website with the results of every test at <https://platine.baptgosse.eu/tests/>, and
   on `main` releases the image (once it passed the scan), the chart and a GitHub release (see
   [Releases](#releases)).
 
@@ -278,6 +294,7 @@ platine/            Python code: API, conversions, Spotify, command line
 tests/              Python tests, and tests/js for the interface
 scripts/            coverage gate used by make and CI
 charts/platine/     Helm chart
+site/               website: SvelteKit, texts in src/lib/copy, one file per language
 Dockerfile, compose.yaml, Makefile, .github/
 trivy.yaml          Trivy settings, with .trivyignore and trivy-secret.yaml for reviewed findings
 ```

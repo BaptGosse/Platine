@@ -1,0 +1,382 @@
+{
+	"chrome": {
+		"skip": "跳到正文",
+		"main": "主导航",
+		"more": "更多",
+		"home": "首页",
+		"install": "安装",
+		"tests": "测试",
+		"source": "源代码",
+		"legal": "DMCA 与法律声明",
+		"rights": "请只转换你有权使用的内容。",
+		"licence": "自由软件，采用 MIT 许可证。",
+		"choose": "语言",
+		"theme": "主题",
+		"themes": {
+			"red": "红色",
+			"white": "白色",
+			"dark": "深色"
+		}
+	},
+	"copy": {
+		"button": "复制命令",
+		"done": "已复制",
+		"failed": "复制失败"
+	},
+	"home": {
+		"title": "粘贴链接，得到 MP3",
+		"description": "Platine 是一款免费、可自行部署的网页应用。它能把 YouTube、SoundCloud、Bandcamp 等数百个网站的链接转成 320 kbps 的 MP3，并写入标题、艺术家和封面。",
+		"heading": "粘贴链接，得到 MP3。",
+		"lead": "Platine 是一款小巧的网页应用，在你自己的设备上运行。给它一个来自 YouTube、SoundCloud、Bandcamp 或数百个其他网站的链接，单曲或整个播放列表都行。它会还给你 320 kbps 的 MP3，带有标题、艺术家和封面。",
+		"install": "安装 Platine",
+		"source": "查看源代码",
+		"hint": "拖动唱片，浏览整个页面。",
+		"app": {
+			"heading": "每首曲子都是一张唱片",
+			"body": "转换时唱片会转动，外圈随进度慢慢填满。单曲一转好就自动保存，播放列表则打包成一个 zip。你可以放心关掉标签页，列表还在。",
+			"desktop": "电脑上的 Platine：正在转换一个播放列表，唱片转个不停",
+			"phone": "手机上的 Platine：两首曲子已就绪，可以保存"
+		},
+		"sources": {
+			"heading": "可以粘贴什么",
+			"list": [
+				{
+					"name": "YouTube",
+					"body": "视频和播放列表。"
+				},
+				{
+					"name": "YouTube Music",
+					"body": "单曲、专辑和播放列表。"
+				},
+				{
+					"name": "SoundCloud",
+					"body": "单曲和合集。"
+				},
+				{
+					"name": "Bandcamp",
+					"body": "单曲和专辑。"
+				},
+				{
+					"name": "Spotify",
+					"body": "单曲、专辑和播放列表。Spotify 自己的音频是锁住的：Platine 只读取曲目信息，再到 YouTube Music 上找到同一首录音。"
+				}
+			],
+			"rest": "以及数百个其他网站，详见",
+			"restLink": "yt-dlp 支持的站点"
+		},
+		"file": {
+			"heading": "一份可以留下的文件",
+			"body": "曲目信息和封面都写进了 MP3 里，所以它会自动归到音乐库中正确的位置。",
+			"caption": "Elektronomia - Sky High.mp3",
+			"fields": [
+				[
+					"标题",
+					"Sky High"
+				],
+				[
+					"艺术家",
+					"Elektronomia"
+				],
+				[
+					"专辑",
+					"Top 50 NCS"
+				],
+				[
+					"音轨",
+					"15"
+				],
+				[
+					"年份",
+					"2018"
+				],
+				[
+					"封面",
+					"已内嵌"
+				],
+				[
+					"时长",
+					"3:56"
+				],
+				[
+					"比特率",
+					"320 kbps"
+				],
+				[
+					"大小",
+					"9.6 MB"
+				]
+			],
+			"honest": "320 kbps 在这里意味着什么：YouTube 的音频流是 130 到 160 kbps，SoundCloud 是 128 kbps。按 320 转换，只是避免在转换中再损失音质，没法找回源文件本来就没有的东西。"
+		},
+		"yours": {
+			"heading": "在你自己家里运行",
+			"list": [
+				[
+					"无需账号",
+					"不用注册，Platine 也不会向任何人汇报。"
+				],
+				[
+					"不会堆积",
+					"每个 MP3 都会在转换完成 1 小时后删除，这个时间可以修改。"
+				],
+				[
+					"装在手机上",
+					"直接从浏览器安装。在 Android 上，分享歌曲时它会出现在分享菜单里。"
+				],
+				[
+					"在终端里",
+					"platine download 命令能做同样的事，进度条也有。"
+				],
+				[
+					"放到服务器上",
+					"只读容器、Helm chart，需要的话还能设置密码。"
+				],
+				[
+					"两种语言",
+					"法语和英语，红色或深色主题。"
+				]
+			]
+		},
+		"tests": {
+			"count": {
+				"other": "每次发布前运行 {count} 项测试"
+			},
+			"none": "每次发布前都经过测试",
+			"body": "全部通过才会发布，每一行代码都有覆盖，也不留任何升级依赖就能修复的已知严重漏洞。",
+			"link": "查看最近的结果"
+		},
+		"end": {
+			"heading": "放上唱片",
+			"body": "一条命令，然后在浏览器里打开 localhost:8320。",
+			"link": "其他安装方式"
+		}
+	},
+	"install": {
+		"title": "安装",
+		"description": "在你的电脑、服务器或 Kubernetes 上运行 Platine，并完成设置。",
+		"heading": "安装 Platine",
+		"lead": "最快的方式是用容器，Podman 或 Docker 都行。容器里带齐了 Platine 需要的一切，包括 FFmpeg。",
+		"container": {
+			"heading": "在你的电脑上",
+			"body": "然后打开 http://localhost:8320。Platine 只响应你自己的这台设备，停止后不会留下任何东西。",
+			"docker": "如果用 Docker，把 podman 换成 docker。"
+		},
+		"keep": {
+			"heading": "让它一直运行",
+			"body": "仓库里附带了 Compose 文件：Platine 在后台启动，并且会自动重新启动。",
+			"after": "make down 用来停止，make logs 用来查看运行日志。如果用 Docker，请使用 make up CONTAINER=docker。"
+		},
+		"terminal": {
+			"heading": "在终端里",
+			"body": "只用命令行的话，需要 FFmpeg 和 uv。链接想给多少都可以。"
+		},
+		"phone": {
+			"heading": "在手机上",
+			"body": "只要 Platine 通过 HTTPS 提供服务，浏览器就会提示你把它安装成应用。在 Android 上，它还会出现在分享菜单里：从其他应用分享一首歌，就会开始转换。在电脑上，页面底部的书签一键就能做到同样的事。"
+		},
+		"kubernetes": {
+			"heading": "在 Kubernetes 上",
+			"body": "这个 chart 提供 Ingress 或 Gateway API 路由、拦截内部地址的网络策略，以及 Prometheus 指标。请只保留一个副本：转换任务保存在内存中。"
+		},
+		"warning": {
+			"heading": "只留给自己用",
+			"body": "一旦 Platine 能从互联网访问，就要用 PLATINE_AUTH_PASSWORD 设置密码，在 chart 里则是 auth.enabled。向所有人开放的转换网站，正是版权方追查的对象。"
+		},
+		"settings": {
+			"heading": "设置",
+			"body": "以下全部是可选的环境变量。",
+			"columns": [
+				"变量",
+				"默认值",
+				"作用"
+			],
+			"none": "无",
+			"list": [
+				[
+					"PLATINE_MAX_CONCURRENT",
+					"3",
+					"同时进行的转换数量"
+				],
+				[
+					"PLATINE_FILE_TTL",
+					"3600",
+					"转换完成的 MP3 在多少秒后删除"
+				],
+				[
+					"PLATINE_MAX_PLAYLIST_ITEMS",
+					"100",
+					"从一个播放列表或专辑中最多取多少首"
+				],
+				[
+					"PLATINE_MAX_QUEUED",
+					"500",
+					"排队等待的转换达到多少后，Platine 就拒绝新的转换"
+				],
+				[
+					"PLATINE_AUTH_PASSWORD",
+					"",
+					"每个页面都会要求输入的密码"
+				],
+				[
+					"PLATINE_AUTH_USERNAME",
+					"platine",
+					"与密码搭配的用户名"
+				],
+				[
+					"PLATINE_COOKIES_FILE",
+					"",
+					"cookies.txt 文件，用于需要登录才能访问的内容"
+				],
+				[
+					"PLATINE_PROXY",
+					"",
+					"所有对外请求使用的代理"
+				],
+				[
+					"PLATINE_WORKDIR",
+					"/tmp/platine",
+					"进行转换的文件夹"
+				]
+			]
+		},
+		"broken": {
+			"heading": "当某个网站不能用了",
+			"body": "网站经常改版，yt-dlp 也会跟着更新。先拉取最新的镜像。如果 YouTube 要求你的服务器证明自己不是机器人，就给 Platine 提供已登录浏览器的 cookie，或者使用代理。"
+		}
+	},
+	"tests": {
+		"title": "测试",
+		"description": "Platine 最近一次测试运行的结果：每一项测试、代码覆盖率，以及每次发布前的各项检查。",
+		"heading": {
+			"none": "还没有运行过测试",
+			"failed": "{total} 项测试中有 {failed} 项失败",
+			"some": "{total} 项测试中有 {passed} 项通过",
+			"all": "共 {total} 项测试，全部通过"
+		},
+		"lead": "唱片正式发售前，压片厂会先寄来一张白标试压片，让人从头到尾听一遍。这就是 Platine 的试压片：每一道纹路是一项测试，每次改动，整张唱片都会重新播放一遍。",
+		"last": "上次播放于",
+		"commit": "提交",
+		"log": "完整日志",
+		"label": "试压片",
+		"count": {
+			"other": "{count} 项测试"
+		},
+		"record": "一张唱片，有 {files} 首曲目，每个测试文件对应一首，共 {total} 道纹路，每项测试对应一道。",
+		"outcomes": {
+			"passed": "通过",
+			"failed": "失败",
+			"skipped": "跳过"
+		},
+		"point": "指向一道纹路，就能看到它的名称。",
+		"checks": {
+			"heading": "唱针落下之前",
+			"list": {
+				"ruff": [
+					"代码风格",
+					"Ruff"
+				],
+				"mypy": [
+					"类型",
+					"mypy"
+				],
+				"pylint": [
+					"代码质量",
+					"Pylint，必须拿到 10 分满分"
+				],
+				"python": [
+					"服务端和命令行",
+					"pytest"
+				],
+				"js": [
+					"界面",
+					"Deno"
+				],
+				"coverage": [
+					"每一行都被覆盖",
+					"lcov"
+				],
+				"security": [
+					"已知漏洞和泄露的密钥",
+					"Trivy"
+				],
+				"helm": [
+					"Kubernetes chart",
+					"Helm 和 kubeconform"
+				]
+			},
+			"results": {
+				"success": "通过",
+				"failure": "失败",
+				"other": "未运行"
+			}
+		},
+		"sides": {
+			"python": "A 面，服务端",
+			"js": "B 面，界面"
+		},
+		"names": "测试名称和代码一样，都是英文。",
+		"coverage": {
+			"heading": "覆盖率",
+			"body": "测试执行到的那部分代码。低于 100 %，就不会发布。",
+			"columns": [
+				"文件",
+				"行",
+				"分支",
+				"函数"
+			],
+			"python": "逐行查看，服务端",
+			"js": "逐行查看，界面"
+		},
+		"history": {
+			"heading": "最近的压制",
+			"success": "通过",
+			"failure": "失败",
+			"other": "已中止"
+		}
+	},
+	"legal": {
+		"ttl": "1 小时",
+		"site": {
+			"title": "本网站",
+			"body": "本网站由 {publisher} 发布，托管在 {host}。它不设置任何 cookie，也不做任何统计：你的主题和语言只保存在你自己的浏览器里。GitHub 出于安全考虑会记录访问者的 IP 地址。"
+		},
+		"notice": {
+			"title": "DMCA 与法律声明",
+			"intro": "Platine 是免费的开源软件，任何人都可以在自己的电脑或服务器上运行。它只把用户提交的链接转换成 MP3，并且只供该用户本人使用。",
+			"hosting": {
+				"title": "不托管任何内容",
+				"body": "Platine 不托管、不索引、不分享、也不发布任何音频或视频。它没有曲库，也没有搜索引擎：只转换用户提交的链接。每个文件都在实例所在的服务器上生成，只给提出请求的人使用，并在转换完成 {{ttl}} 后删除。"
+			},
+			"privateCopy": {
+				"title": "私人复制例外",
+				"body": "在法国，私人复制例外（《知识产权法典》第 L122-5 条）允许你为严格的私人使用复制作品，同时对存储介质征收私人复制费作为补偿。它适用于从合法来源制作、且仅供自己使用的复制品，并不允许绕过技术保护措施（DRM）。许多其他国家也有类似的例外，条件各不相同，有些国家则没有：请查阅你所在地适用的法律。"
+			},
+			"lawful": {
+				"title": "合法的使用方式",
+				"body": "Platine 不提供任何内容，不向公众提供任何东西，并且拒绝处理受 DRM 保护的媒体。它可以合法使用：用于你有权使用的内容，或者在有私人复制例外的地方，在该例外的范围内使用。一份复制品是否合法，取决于它的来源和你所在国家的法律。"
+			},
+			"responsibility": {
+				"title": "你的责任",
+				"body": "转换什么由你自己决定，后果也由你自己承担。请只下载你有权使用的内容：你自己的作品、许可证允许下载的内容，或者在法律允许的情况下，为你合法拥有的作品制作个人副本，例如你买下的一张唱片。Platine 的作者不对它的使用方式负责。"
+			},
+			"noIncitement": {
+				"title": "不鼓励侵权",
+				"body": "Platine 不鼓励任何人未经权利人许可下载内容，也不推广任何受保护的作品。包括 YouTube 和 Spotify 在内的许多网站，也在服务条款中禁止下载。"
+			},
+			"takedown": {
+				"title": "DMCA 与下架请求",
+				"body": "Platine 保留任何文件的时间都不超过 {{ttl}}，也不发布任何内容，因此项目本身没有可下架的东西。每个 Platine 实例都是独立的，由安装它的人运营：如果你认为其中某个实例侵犯了你的权利，请联系运营它的个人或公司。"
+			},
+			"license": {
+				"title": "许可证",
+				"body": "Platine 采用 MIT 许可证发布，按现状提供，不附带任何形式的担保。"
+			},
+			"note": "本页面是我们根据自己的理解对法律框架所做的概述，不构成法律意见。"
+		}
+	},
+	"missing": {
+		"title": "页面不存在",
+		"body": "这个页面不存在，或者已经不在了。",
+		"link": "回到首页"
+	}
+}
