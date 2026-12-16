@@ -20,32 +20,47 @@
 	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+/* White, unless the system is dark or the visitor picked a theme (data-theme on <html>). */
 :root {
-	color-scheme: dark;
-	--bg: #be161e;
-	--ink: #ffffff;
+	color-scheme: light;
+	--bg: #ffffff;
+	--ink: #230508;
 	/* Headlines, buttons, and whatever says yes. */
-	--accent: var(--ink);
-	--ink-soft: rgb(255 255 255 / 0.86);
-	--ink-faint: rgb(255 255 255 / 0.32);
-	--well: rgb(70 4 8 / 0.42);
+	--accent: #be161e;
+	--ink-soft: rgb(35 5 8 / 0.76);
+	--ink-faint: rgb(35 5 8 / 0.2);
+	--well: rgb(190 22 30 / 0.07);
 	--sticker: #ffe27a;
 	--sticker-ink: #6e0a0f;
 	--vinyl: #141416;
 	--groove: #24212a;
-	--arm: #f1eae8;
-	--arm-dark: #cfc4c2;
+	--arm: #d3cac7;
+	--arm-dark: #958b89;
 
 	--gutter: clamp(18px, 5vw, 48px);
 	--column: 40rem;
 	--inset: clamp(0px, 7vw - 32px, 120px);
 }
 
-/* Dark theme: follows the system, unless the header button picked one (data-theme on <html>). */
+/* Red, like the application. */
+:root[data-theme='red'] {
+	color-scheme: dark;
+	--bg: #be161e;
+	--ink: #ffffff;
+	--accent: var(--ink);
+	--ink-soft: rgb(255 255 255 / 0.86);
+	--ink-faint: rgb(255 255 255 / 0.32);
+	--well: rgb(70 4 8 / 0.42);
+	--arm: #f1eae8;
+	--arm-dark: #cfc4c2;
+}
+
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
+		color-scheme: dark;
 		--bg: #2a0709;
 		--ink: #fff1ef;
+		--accent: var(--ink);
 		--ink-soft: rgb(255 241 239 / 0.78);
 		--ink-faint: rgb(255 241 239 / 0.22);
 		--well: rgb(0 0 0 / 0.36);
@@ -58,8 +73,10 @@
 }
 
 :root[data-theme='dark'] {
+	color-scheme: dark;
 	--bg: #2a0709;
 	--ink: #fff1ef;
+	--accent: var(--ink);
 	--ink-soft: rgb(255 241 239 / 0.78);
 	--ink-faint: rgb(255 241 239 / 0.22);
 	--well: rgb(0 0 0 / 0.36);
@@ -68,19 +85,6 @@
 	--groove: #191519;
 	--arm: #d9cdca;
 	--arm-dark: #a8999a;
-}
-
-/* White: the red moves from the ground to the words. */
-:root[data-theme='white'] {
-	color-scheme: light;
-	--bg: #ffffff;
-	--ink: #230508;
-	--accent: #be161e;
-	--ink-soft: rgb(35 5 8 / 0.76);
-	--ink-faint: rgb(35 5 8 / 0.2);
-	--well: rgb(190 22 30 / 0.07);
-	--arm: #d3cac7;
-	--arm-dark: #958b89;
 }
 
 *,

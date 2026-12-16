@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Icon from './Icon.svelte';
 
 	let {
 		label,
@@ -8,7 +7,7 @@
 		value,
 		compact = false,
 		children
-	}: { label: string; icon: string; value: string; compact?: boolean; children: Snippet } = $props();
+	}: { label: string; icon: Snippet; value: string; compact?: boolean; children: Snippet } = $props();
 
 	let menu = $state<HTMLDetailsElement>();
 
@@ -31,7 +30,7 @@
 
 <details bind:this={menu}>
 	<summary class={{ short: compact }} aria-label={`${label}: ${value}`} title={compact ? label : undefined}>
-		<Icon svg={icon} />{#if !compact}<span>{value}</span>{/if}
+		{@render icon()}{#if !compact}<span>{value}</span>{/if}
 	</summary>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
 	<ul onclick={pick}>{@render children()}</ul>

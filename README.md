@@ -10,8 +10,8 @@ as 320 kbps MP3 files with title, artist, album and cover.</p>
 
 <p align="center">
   <a href="https://github.com/BaptGosse/Platine/actions/workflows/ci.yml"><img src="https://github.com/BaptGosse/Platine/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://baptgosse.github.io/Platine/python/html/"><img src="https://baptgosse.github.io/Platine/badges/python.svg" alt="Python coverage"></a>
-  <a href="https://baptgosse.github.io/Platine/js/html/"><img src="https://baptgosse.github.io/Platine/badges/js.svg" alt="JavaScript coverage"></a>
+  <a href="https://platine.baptgosse.eu/python/html/"><img src="https://platine.baptgosse.eu/badges/python.svg" alt="Python coverage"></a>
+  <a href="https://platine.baptgosse.eu/js/html/"><img src="https://platine.baptgosse.eu/badges/js.svg" alt="JavaScript coverage"></a>
   <img src="https://img.shields.io/badge/pylint-10.00%2F10-brightgreen" alt="Pylint 10/10">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
@@ -124,6 +124,7 @@ Every frontend library is vendored in `platine/static/vendor/` with its license:
 | [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev) | build, with the screenshots resized for each screen | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) |
 | [![Bun](https://img.shields.io/badge/Bun-14151A?style=for-the-badge&logo=bun&logoColor=white)](https://bun.sh) | dependencies, scripts and tests | [MIT](https://github.com/oven-sh/bun/blob/main/LICENSE.md) |
 | [![Roboto Flex](https://img.shields.io/badge/Roboto%20Flex-4285F4?style=for-the-badge&logo=googlefonts&logoColor=white)](https://github.com/googlefonts/roboto-flex) | Cyrillic letters, which Archivo does not have | [OFL-1.1](https://github.com/googlefonts/roboto-flex/blob/main/OFL.txt) |
+| [![country-flag-icons](https://img.shields.io/badge/country--flag--icons-4C1?style=for-the-badge&logo=npm&logoColor=white)](https://gitlab.com/catamphetamine/country-flag-icons) | flags of the language menu | [MIT](https://gitlab.com/catamphetamine/country-flag-icons/-/blob/master/LICENSE) |
 | [![fast-xml-parser](https://img.shields.io/badge/fast--xml--parser-4C1?style=for-the-badge&logo=npm&logoColor=white)](https://github.com/NaturalIntelligence/fast-xml-parser) | reads the test reports shown on the tests page | [MIT](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/LICENSE) |
 
 ### Delivery
@@ -219,7 +220,7 @@ Every push on `main` that passes CI is a release, numbered automatically: the la
 - the `v2.0.2` tag and its [GitHub release](https://github.com/BaptGosse/Platine/releases), with the changes,
   the chart package and the SBOM of the image (CycloneDX).
 
-A push that only changes `site/` publishes the website, and no new version of Platine.
+A push that only changes the website, this README or the CI publishes the website, and no new version of Platine.
 
 For a new minor or major version, run `make version VERSION=2.1.0` and commit: the next push on `main`
 releases 2.1.0, then 2.1.1 and so on. The version is stamped at build time, CI never commits.
@@ -285,6 +286,24 @@ Dependabot also proposes the update every week.
 YouTube does not stream audio at 320 kbps: its best track is around 130 to 160 kbps (Opus), and SoundCloud
 streams at 128 kbps. The MP3 really is encoded at 320 kbps, but that only avoids losing quality during the
 conversion. It cannot bring back details missing from the source.
+
+## Website
+
+<https://platine.baptgosse.eu> presents Platine, explains how to install it, and shows the result of every test
+of the last run on `main`: the page is a record, and each groove of its "test pressing" is a test. It is a
+static SvelteKit site in `site/`, published on GitHub Pages by the CI.
+
+- **Languages**: English, French, German, Dutch, Italian, Spanish, Danish, Russian and simplified Chinese. The
+  site opens in the language of the browser, or in English. To add one, write `site/src/lib/copy/<code>.json`
+  and list it in `site/src/lib/languages.ts`: the tests check that no text is missing.
+- **Themes**: white or dark like the system, or the red of the application.
+- **Privacy**: no cookie and no tracking. The language and the theme picked by a visitor stay in their browser.
+
+```bash
+make site-data          # runs the tests of Platine, for the tests page
+make site-dev           # development server
+make site               # checks, tests and builds the site in site/build
+```
 
 ## Project layout
 

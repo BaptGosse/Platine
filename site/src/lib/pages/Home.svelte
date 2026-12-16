@@ -40,7 +40,7 @@
 		<div class="screens">
 			<div class="desktop">
 				<enhanced:img class="on-red" src="$platine/brand/screenshot-dark.png" alt={text.app.desktop} sizes="(min-width: 1100px) 940px, 94vw" loading="lazy" />
-				<enhanced:img class="on-dark" src="$platine/brand/screenshot-wide.png" alt={text.app.desktop} sizes="(min-width: 1100px) 940px, 94vw" loading="lazy" />
+				<enhanced:img class="others" src="$platine/brand/screenshot-wide.png" alt={text.app.desktop} sizes="(min-width: 1100px) 940px, 94vw" loading="lazy" />
 			</div>
 			<div class="phone">
 				<enhanced:img src="$platine/brand/screenshot-narrow.png" alt={text.app.phone} sizes="240px" loading="lazy" />
@@ -140,7 +140,7 @@
 		font-size: 0.9375rem;
 	}
 
-	/* The application in its other theme, so that it stands out from the page. */
+	/* The application in red, or in its dark theme on the red page: it always stands out. */
 	.screens {
 		position: relative;
 		max-width: 1080px;
@@ -172,26 +172,16 @@
 		box-shadow: 0 24px 60px rgb(20 0 2 / 0.5);
 	}
 
-	.desktop :global(picture:has(.on-dark)) {
+	.desktop :global(picture:has(.on-red)) {
 		display: none;
 	}
 
-	:global(:root:is([data-theme='dark'], [data-theme='white'])) .desktop :global(picture:has(.on-dark)) {
+	:global(:root[data-theme='red']) .desktop :global(picture:has(.on-red)) {
 		display: contents;
 	}
 
-	:global(:root:is([data-theme='dark'], [data-theme='white'])) .desktop :global(picture:has(.on-red)) {
+	:global(:root[data-theme='red']) .desktop :global(picture:has(.others)) {
 		display: none;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme])) .desktop :global(picture:has(.on-dark)) {
-			display: contents;
-		}
-
-		:global(:root:not([data-theme])) .desktop :global(picture:has(.on-red)) {
-			display: none;
-		}
 	}
 
 	.sources {

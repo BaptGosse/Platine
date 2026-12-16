@@ -1,12 +1,13 @@
 <script lang="ts">
 	import '../app.css';
-	import globe from 'bootstrap-icons/icons/globe2.svg?raw';
 	import palette from 'bootstrap-icons/icons/palette.svg?raw';
 	import type { Snippet } from 'svelte';
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
 	import mark from '$platine/brand/mark.svg';
 	import icon from '$platine/brand/app-icon.svg';
+	import Flag from '#lib/Flag.svelte';
+	import Icon from '#lib/Icon.svelte';
 	import Menu from '#lib/Menu.svelte';
 	import { NAME, PAGES, REPOSITORY_URL, type PageName } from '#lib/config.ts';
 	import { COPY } from '#lib/copy/index.ts';
@@ -25,7 +26,7 @@
 		{ to: 'tests' as const, label: text.tests }
 	]);
 
-	let theme = $state<Theme>('red');
+	let theme = $state<Theme>('white');
 
 	const store = (key: string, value: string | null) => {
 		try {
@@ -35,7 +36,7 @@
 			return;
 		}
 	};
-	const ofSystem = (): Theme => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'red');
+	const ofSystem = (): Theme => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'white');
 
 	/** Same rule as in the application: picking the theme of the system goes back to following it. */
 	function pickTheme(name: Theme) {
@@ -50,7 +51,7 @@
 		const picked = document.documentElement.dataset['theme'];
 		theme = isTheme(picked) ? picked : ofSystem();
 		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-			meta.content = THEMES[isTheme(picked) ? picked : meta.dataset['scheme'] === 'dark' ? 'dark' : 'red'].color;
+			meta.content = THEMES[isTheme(picked) ? picked : meta.dataset['scheme'] === 'dark' ? 'dark' : 'white'].color;
 		}
 	}
 
@@ -67,7 +68,7 @@
 </script>
 
 <svelte:head>
-	<script src={asset('boot.js')} data-languages={lang === 'en' && !name && page.route.id ? CODES.join(' ') : undefined}></script>
+	<script src={asset('boot.js')} data-languages={lang === 'en' && page.route.id ? CODES.join(' ') : undefined}></script>
 	<link rel="icon" href={icon} type="image/svg+xml" />
 </svelte:head>
 
@@ -83,7 +84,8 @@
 			<a href={REPOSITORY_URL}>GitHub</a>
 		</nav>
 		<div class="tools">
-			<Menu label={text.theme} icon={palette} value={text.themes[theme]} compact>
+			<Menu label={text.theme} value={text.themes[theme]} compact>
+				{#snippet icon()}<Icon svg={palette} />{/snippet}
 				{#each THEME_NAMES as code (code)}
 					<li>
 						<button type="button" aria-pressed={code === theme} onclick={() => pickTheme(code)}>
@@ -93,12 +95,13 @@
 				{/each}
 			</Menu>
 			<!-- Plain links: they work without JavaScript, and search engines follow them. -->
-			<Menu label={text.choose} icon={globe} value={LANGUAGES[lang].name}>
+			<Menu label={text.choose} value={LANGUAGES[lang].name}>
+				{#snippet icon()}<Flag {lang} />{/snippet}
 				{#each CODES as code (code)}
 					{@const language = LANGUAGES[code]}
 					<li>
 						<a href={href(name, code)} hreflang={language.tag} lang={language.tag} aria-current={code === lang ? 'true' : undefined} onclick={() => store('site:language', code)}>
-							{language.name}
+							<Flag lang={code} />{language.name}
 						</a>
 					</li>
 				{/each}
