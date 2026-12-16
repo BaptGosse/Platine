@@ -6,7 +6,7 @@
 # with uv, out of the final image.
 FROM docker.io/library/python:3.15-slim AS build
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.4 /uv /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.16 /uv /bin/
 
 # UV_CACHE_DIR: the build cache mounted below, never a layer of the image.
 ENV UV_COMPILE_BYTECODE=1 \
