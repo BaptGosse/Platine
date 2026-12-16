@@ -238,7 +238,7 @@ jobs:
     name: Website
     # Built even when a check fails: its tests page always shows the real results.
     if: ${{ !cancelled() }}
-    needs: [python, js, helm, security]
+    needs: [version, python, js, helm, security]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -289,6 +289,8 @@ jobs:
           done | jq -s . > data/history.json
           rm runs.json
           cat data/run.json
+      - name: Manifest for kubectl
+        run: make site-manifest TAG="${{ needs.version.outputs.version }}"
       - name: Check and build
         working-directory: site
         run: |
@@ -331,6 +333,14 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # IndexNow: Bing, Yandex and others come to read the new pages. The key is public, the site serves it.
+      - name: Tell search engines
+        continue-on-error: true
+        run: |
+          site=https://platine.baptgosse.eu
+          curl -fsSL "$site/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | jq -R . \
+            | jq -s --arg key e8130a5fa0a9a082e54f2b4d915e1781 '{host: "platine.baptgosse.eu", $key, urlList: .}' \
+            | curl -fsS -X POST -H 'Content-Type: application/json; charset=utf-8' --data @- https://api.indexnow.org/indexnow
 
   image:
     name: Container image (build, Trivy scan, push)

@@ -21,11 +21,12 @@
 	"copy": {
 		"button": "Kopiér kommandoen",
 		"done": "Kopieret",
-		"failed": "Kopieringen mislykkedes"
+		"failed": "Kopieringen mislykkedes",
+		"tool": "Værktøj"
 	},
 	"home": {
-		"title": "Indsæt et link, få MP3'en",
-		"description": "Platine er en gratis webapp, du selv kører. Den gør et link fra YouTube, SoundCloud, Bandcamp og hundredvis af andre sider til en MP3 på 320 kbps med titel, kunstner og cover.",
+		"title": "Platine: fri MP3-konverter, du selv hoster",
+		"description": "Fri webapp, der gør et link fra YouTube, SoundCloud eller Bandcamp til en MP3 på 320 kbps med tags og cover. Bygget på yt-dlp, kører med Docker.",
 		"heading": "Indsæt et link, få MP3'en.",
 		"lead": "Platine er en lille webapp, der kører på din egen maskine. Giv den et link fra YouTube, SoundCloud, Bandcamp eller hundredvis af andre sider, til ét nummer eller en hel playliste. Du får MP3-filer på 320 kbps tilbage med titel, kunstner og cover.",
 		"install": "Installer Platine",
@@ -153,19 +154,18 @@
 		}
 	},
 	"install": {
-		"title": "Installation",
+		"title": "Installér med Docker, Podman eller Helm",
 		"description": "Kør Platine på din computer, på en server eller på Kubernetes, og indstil den.",
 		"heading": "Installer Platine",
 		"lead": "Den hurtigste vej er containeren, med Podman eller Docker. Den indeholder alt, Platine har brug for, FFmpeg inklusive.",
 		"container": {
 			"heading": "På din computer",
-			"body": "Åbn derefter http://localhost:8320. Platine svarer kun din egen maskine og glemmer alt, når den stopper.",
-			"docker": "Med Docker skal du erstatte podman med docker."
+			"body": "Åbn derefter http://localhost:8320. Platine svarer kun din egen maskine og glemmer alt, når den stopper."
 		},
 		"keep": {
 			"heading": "Lad den køre",
-			"body": "Repositoriet indeholder en Compose-fil: Platine starter i baggrunden og starter igen af sig selv.",
-			"after": "make down stopper den, make logs følger, hvad den laver. Med Docker bruger du make up CONTAINER=docker."
+			"body": "En færdig Compose-fil: Platine starter i baggrunden og genstarter af sig selv.",
+			"file": "Se filen"
 		},
 		"terminal": {
 			"heading": "I terminalen",
@@ -177,7 +177,7 @@
 		},
 		"kubernetes": {
 			"heading": "På Kubernetes",
-			"body": "Chartet tilbyder en Ingress eller en Gateway API-rute, en netværkspolitik, der blokerer interne adresser, og Prometheus-metrikker. Behold ét enkelt replika: konverteringerne ligger i hukommelsen."
+			"body": "Chartet tilbyder en Ingress eller en Gateway API-rute, en netværkspolitik, der blokerer interne adresser, og Prometheus-metrikker. Behold ét enkelt replika: konverteringerne ligger i hukommelsen. Med Helm kan du indstille alt, kubectl installerer et færdigt manifest med standardindstillingerne."
 		},
 		"warning": {
 			"heading": "Hold den for dig selv",

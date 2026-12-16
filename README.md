@@ -144,7 +144,23 @@ every week, yt-dlp first.
 
 ## Getting started
 
-### With Podman or Docker
+### With the published image
+
+```bash
+docker run --rm -p 127.0.0.1:8320:8320 ghcr.io/baptgosse/platine      # or podman run
+```
+
+To keep it running, with the [Compose file of the website](site/src/lib/files/compose.yaml):
+
+```bash
+curl -O https://platine.baptgosse.eu/compose.yaml
+docker compose up -d                                                  # or podman compose up -d
+```
+
+Then open <http://localhost:8320>. The [install page](https://platine.baptgosse.eu/install/) has every command,
+for Docker, Podman, Helm and kubectl.
+
+### From the sources, with Podman or Docker
 
 ```bash
 make up                 # podman compose up -d --build
@@ -192,6 +208,13 @@ The chart lives in [`charts/platine`](charts/platine/README.md) and each release
 
 ```bash
 helm install platine oci://ghcr.io/baptgosse/charts/platine -n platine --create-namespace
+```
+
+Without Helm, the same chart rendered with its default settings:
+
+```bash
+kubectl create namespace platine
+kubectl apply -n platine -f https://platine.baptgosse.eu/kubernetes.yaml
 ```
 
 To deploy your own build instead:

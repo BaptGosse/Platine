@@ -3,3 +3,5 @@ node_modules/
 build/
 # Test reports read at build time (`make site-data`, or the artifacts of the CI)
 data/
+# Rendered from charts/platine (`make site-manifest`)
+static/kubernetes.yaml

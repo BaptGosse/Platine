@@ -21,11 +21,12 @@
 	"copy": {
 		"button": "Copia il comando",
 		"done": "Copiato",
-		"failed": "Copia non riuscita"
+		"failed": "Copia non riuscita",
+		"tool": "Strumento"
 	},
 	"home": {
-		"title": "Incolla un link, ottieni l'MP3",
-		"description": "Platine è un'app web libera che fai girare a casa tua. Trasforma un link di YouTube, SoundCloud, Bandcamp e di centinaia di altri siti in un MP3 a 320 kbps con titolo, artista e copertina.",
+		"title": "Platine: convertitore MP3 open source e self-hosted",
+		"description": "App web libera che trasforma un link di YouTube, SoundCloud o Bandcamp in un MP3 a 320 kbps con tag e copertina. Basata su yt-dlp, funziona con Docker.",
 		"heading": "Incolla un link, ottieni l'MP3.",
 		"lead": "Platine è una piccola app web che gira sul tuo computer. Dalle un link di YouTube, SoundCloud, Bandcamp o di centinaia di altri siti, per un brano o per un'intera playlist. Ti restituisce MP3 a 320 kbps, con titolo, artista e copertina.",
 		"install": "Installa Platine",
@@ -154,19 +155,18 @@
 		}
 	},
 	"install": {
-		"title": "Installa",
+		"title": "Installare con Docker, Podman o Helm",
 		"description": "Fai girare Platine sul tuo computer, su un server o su Kubernetes, e configurala.",
 		"heading": "Installa Platine",
 		"lead": "Il modo più rapido è il container, con Podman o Docker. Contiene tutto ciò che serve a Platine, FFmpeg compreso.",
 		"container": {
 			"heading": "Sul tuo computer",
-			"body": "Poi apri http://localhost:8320. Platine risponde solo alla tua macchina e dimentica tutto quando si ferma.",
-			"docker": "Con Docker, sostituisci podman con docker."
+			"body": "Poi apri http://localhost:8320. Platine risponde solo alla tua macchina e dimentica tutto quando si ferma."
 		},
 		"keep": {
 			"heading": "Tenerla accesa",
-			"body": "Il repository include un file Compose: Platine parte in background e riparte da sola.",
-			"after": "make down la ferma, make logs segue quello che fa. Con Docker, usa make up CONTAINER=docker."
+			"body": "Un file Compose pronto all'uso: Platine parte in background e si riavvia da sola.",
+			"file": "Vedi il file"
 		},
 		"terminal": {
 			"heading": "Nel terminale",
@@ -178,7 +178,7 @@
 		},
 		"kubernetes": {
 			"heading": "Su Kubernetes",
-			"body": "Il chart offre un Ingress o una rotta Gateway API, una network policy che blocca gli indirizzi interni e metriche Prometheus. Tieni una sola replica: le conversioni vivono in memoria."
+			"body": "Il chart offre un Ingress o una rotta Gateway API, una network policy che blocca gli indirizzi interni e metriche Prometheus. Tieni una sola replica: le conversioni vivono in memoria. Con Helm puoi regolare tutto, kubectl installa un manifesto già pronto con le impostazioni predefinite."
 		},
 		"warning": {
 			"heading": "Tienila per te",

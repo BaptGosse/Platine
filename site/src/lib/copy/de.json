@@ -21,11 +21,12 @@
 	"copy": {
 		"button": "Befehl kopieren",
 		"done": "Kopiert",
-		"failed": "Kopieren fehlgeschlagen"
+		"failed": "Kopieren fehlgeschlagen",
+		"tool": "Werkzeug"
 	},
 	"home": {
-		"title": "Link einfügen, MP3 bekommen",
-		"description": "Platine ist eine freie Web-App, die du selbst betreibst. Sie macht aus einem Link von YouTube, SoundCloud, Bandcamp und hunderten weiteren Seiten eine MP3 mit 320 kbps samt Titel, Interpret und Cover.",
+		"title": "Platine: freier MP3-Konverter zum Selbsthosten",
+		"description": "Freie Web-App, die einen Link von YouTube, SoundCloud oder Bandcamp in eine MP3 mit 320 kbps, Tags und Cover umwandelt. Basiert auf yt-dlp, läuft mit Docker.",
 		"heading": "Link einfügen, MP3 bekommen.",
 		"lead": "Platine ist eine kleine Web-App, die auf deinem eigenen Rechner läuft. Gib ihr einen Link von YouTube, SoundCloud, Bandcamp oder hunderten weiteren Seiten, für einen einzelnen Titel oder eine ganze Playlist. Du bekommst MP3s mit 320 kbps zurück, mit Titel, Interpret und Cover.",
 		"install": "Platine installieren",
@@ -153,19 +154,18 @@
 		}
 	},
 	"install": {
-		"title": "Installation",
+		"title": "Installation mit Docker, Podman oder Helm",
 		"description": "Platine auf deinem Computer, auf einem Server oder auf Kubernetes betreiben und einrichten.",
 		"heading": "Platine installieren",
 		"lead": "Am schnellsten geht es mit dem Container, mit Podman oder Docker. Er bringt alles mit, was Platine braucht, auch FFmpeg.",
 		"container": {
 			"heading": "Auf deinem Computer",
-			"body": "Dann öffnest du http://localhost:8320. Platine antwortet nur deinem eigenen Rechner und vergisst alles, sobald es stoppt.",
-			"docker": "Mit Docker ersetzt du podman durch docker."
+			"body": "Dann öffnest du http://localhost:8320. Platine antwortet nur deinem eigenen Rechner und vergisst alles, sobald es stoppt."
 		},
 		"keep": {
 			"heading": "Dauerhaft laufen lassen",
-			"body": "Im Repository liegt eine Compose-Datei: Platine startet im Hintergrund und startet von selbst neu.",
-			"after": "make down hält es an, make logs zeigt, was es tut. Mit Docker nimmst du make up CONTAINER=docker."
+			"body": "Eine fertige Compose-Datei: Platine startet im Hintergrund und startet von selbst wieder.",
+			"file": "Datei ansehen"
 		},
 		"terminal": {
 			"heading": "Im Terminal",
@@ -177,7 +177,7 @@
 		},
 		"kubernetes": {
 			"heading": "Auf Kubernetes",
-			"body": "Das Chart bringt einen Ingress oder eine Gateway-API-Route mit, eine Netzwerkrichtlinie, die interne Adressen sperrt, und Prometheus-Metriken. Bleib bei einem einzigen Replikat: Die Konvertierungen liegen im Arbeitsspeicher."
+			"body": "Das Chart bringt einen Ingress oder eine Gateway-API-Route mit, eine Netzwerkrichtlinie, die interne Adressen sperrt, und Prometheus-Metriken. Bleib bei einem einzigen Replikat: Die Konvertierungen liegen im Arbeitsspeicher. Mit Helm lässt sich alles einstellen, kubectl installiert ein fertiges Manifest mit den Standardwerten."
 		},
 		"warning": {
 			"heading": "Behalte es für dich",

@@ -21,11 +21,12 @@
 	"copy": {
 		"button": "Copier la commande",
 		"done": "Copié",
-		"failed": "La copie a échoué"
+		"failed": "La copie a échoué",
+		"tool": "Outil"
 	},
 	"home": {
-		"title": "Colle un lien, récupère le MP3",
-		"description": "Platine est une application web libre que tu fais tourner chez toi. Elle transforme un lien YouTube, SoundCloud, Bandcamp et des centaines d'autres sites en MP3 320 kbps avec titre, artiste et pochette.",
+		"title": "Platine : convertisseur MP3 libre à héberger chez soi",
+		"description": "Application web libre pour transformer un lien YouTube, SoundCloud ou Bandcamp en MP3 320 kbps avec tags et pochette. Basée sur yt-dlp, avec Docker.",
 		"heading": "Colle un lien, récupère le MP3.",
 		"lead": "Platine est une petite application web qui tourne sur ta machine. Donne-lui un lien YouTube, SoundCloud, Bandcamp ou de centaines d'autres sites, pour un morceau ou toute une playlist. Elle te rend des MP3 en 320 kbps, avec le titre, l'artiste et la pochette.",
 		"install": "Installer Platine",
@@ -154,19 +155,18 @@
 		}
 	},
 	"install": {
-		"title": "Installer",
+		"title": "Installer avec Docker, Podman ou Helm",
 		"description": "Faire tourner Platine sur ton ordinateur, sur un serveur ou sur Kubernetes, et la régler.",
 		"heading": "Installer Platine",
 		"lead": "Le plus rapide, c'est le conteneur, avec Podman ou Docker. Il contient tout ce qu'il faut, FFmpeg compris.",
 		"container": {
 			"heading": "Sur ton ordinateur",
-			"body": "Ouvre ensuite http://localhost:8320. Platine ne répond qu'à ta machine, et oublie tout quand elle s'arrête.",
-			"docker": "Avec Docker, remplace podman par docker."
+			"body": "Ouvre ensuite http://localhost:8320. Platine ne répond qu'à ta machine, et oublie tout quand elle s'arrête."
 		},
 		"keep": {
 			"heading": "La laisser tourner",
-			"body": "Le dépôt contient un fichier Compose : Platine démarre en arrière-plan, et redémarre toute seule.",
-			"after": "make down l'arrête, make logs suit ce qu'elle fait. Avec Docker : make up CONTAINER=docker."
+			"body": "Un fichier Compose prêt à l'emploi : Platine démarre en arrière-plan, et redémarre toute seule.",
+			"file": "Voir le fichier"
 		},
 		"terminal": {
 			"heading": "Dans le terminal",
@@ -178,7 +178,7 @@
 		},
 		"kubernetes": {
 			"heading": "Sur Kubernetes",
-			"body": "Le chart propose un Ingress ou une route Gateway API, une règle réseau qui bloque les adresses internes, et des métriques Prometheus. Garde un seul réplica : les conversions vivent en mémoire."
+			"body": "Le chart propose un Ingress ou une route Gateway API, une règle réseau qui bloque les adresses internes, et des métriques Prometheus. Garde un seul réplica : les conversions vivent en mémoire. Helm permet de tout régler, kubectl installe un manifeste tout prêt avec les réglages par défaut."
 		},
 		"warning": {
 			"heading": "Garde-la pour toi",

@@ -21,11 +21,12 @@
 	"copy": {
 		"button": "Commando kopiëren",
 		"done": "Gekopieerd",
-		"failed": "Kopiëren mislukt"
+		"failed": "Kopiëren mislukt",
+		"tool": "Tool"
 	},
 	"home": {
-		"title": "Plak een link, krijg de MP3",
-		"description": "Platine is een vrije webapp die je zelf draait. Ze maakt van een link van YouTube, SoundCloud, Bandcamp en honderden andere sites een MP3 van 320 kbps met titel, artiest en hoes.",
+		"title": "Platine: opensource MP3-converter voor je eigen server",
+		"description": "Vrije webapp die een link van YouTube, SoundCloud of Bandcamp omzet in een MP3 van 320 kbps met tags en hoes. Gebouwd op yt-dlp, draait met Docker.",
 		"heading": "Plak een link, krijg de MP3.",
 		"lead": "Platine is een kleine webapp die op je eigen computer draait. Geef er een link van YouTube, SoundCloud, Bandcamp of honderden andere sites aan, voor één nummer of een hele playlist. Je krijgt MP3's van 320 kbps terug, met titel, artiest en hoes.",
 		"install": "Platine installeren",
@@ -153,19 +154,18 @@
 		}
 	},
 	"install": {
-		"title": "Installeren",
+		"title": "Installeren met Docker, Podman of Helm",
 		"description": "Draai Platine op je computer, op een server of op Kubernetes, en stel het in.",
 		"heading": "Platine installeren",
 		"lead": "Het snelst gaat het met de container, via Podman of Docker. Die bevat alles wat Platine nodig heeft, ook FFmpeg.",
 		"container": {
 			"heading": "Op je computer",
-			"body": "Open daarna http://localhost:8320. Platine antwoordt alleen je eigen computer en vergeet alles zodra het stopt.",
-			"docker": "Met Docker vervang je podman door docker."
+			"body": "Open daarna http://localhost:8320. Platine antwoordt alleen je eigen computer en vergeet alles zodra het stopt."
 		},
 		"keep": {
 			"heading": "Laten draaien",
-			"body": "In de repository zit een Compose-bestand: Platine start op de achtergrond en start uit zichzelf weer op.",
-			"after": "make down stopt het, make logs laat zien wat het doet. Met Docker gebruik je make up CONTAINER=docker."
+			"body": "Een kant-en-klaar Compose-bestand: Platine start op de achtergrond en herstart vanzelf.",
+			"file": "Bekijk het bestand"
 		},
 		"terminal": {
 			"heading": "In de terminal",
@@ -177,7 +177,7 @@
 		},
 		"kubernetes": {
 			"heading": "Op Kubernetes",
-			"body": "De chart biedt een Ingress of een Gateway API-route, een netwerkbeleid dat interne adressen blokkeert en Prometheus-metrics. Houd het bij één replica: de conversies staan in het geheugen."
+			"body": "De chart biedt een Ingress of een Gateway API-route, een netwerkbeleid dat interne adressen blokkeert en Prometheus-metrics. Houd het bij één replica: de conversies staan in het geheugen. Met Helm kun je alles instellen, kubectl installeert een kant-en-klaar manifest met de standaardinstellingen."
 		},
 		"warning": {
 			"heading": "Hou het voor jezelf",

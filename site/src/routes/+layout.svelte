@@ -5,14 +5,13 @@
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
 	import mark from '$platine/brand/mark.svg';
-	import icon from '$platine/brand/app-icon.svg';
 	import Flag from '#lib/Flag.svelte';
 	import Icon from '#lib/Icon.svelte';
 	import Menu from '#lib/Menu.svelte';
 	import { NAME, PAGES, REPOSITORY_URL, type PageName } from '#lib/config.ts';
 	import { COPY } from '#lib/copy/index.ts';
 	import { CODES, LANGUAGES, langOf, type Lang } from '#lib/languages.ts';
-	import { link } from '#lib/link.ts';
+	import { fromRoot, link } from '#lib/link.ts';
 	import { isTheme, THEME_NAMES, THEMES, type Theme } from '#lib/themes.ts';
 
 	let { children }: { children: Snippet } = $props();
@@ -69,7 +68,9 @@
 
 <svelte:head>
 	<script src={asset('boot.js')} data-languages={lang === 'en' && page.route.id ? CODES.join(' ') : undefined}></script>
-	<link rel="icon" href={icon} type="image/svg+xml" />
+	<link rel="icon" href={fromRoot('icon.svg')} type="image/svg+xml" />
+	<link rel="icon" href={fromRoot('icon.png')} type="image/png" sizes="192x192" />
+	<link rel="apple-touch-icon" href={fromRoot('apple-touch-icon.png')} />
 </svelte:head>
 
 <a class="skip" href="#content">{text.skip}</a>

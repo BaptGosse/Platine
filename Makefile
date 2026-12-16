@@ -29,7 +29,7 @@ endif
 
 .DEFAULT_GOAL := help
 .PHONY: help install dev test test-network test-js lint fmt typecheck check update-ytdlp \
-	    coverage coverage-python coverage-js coverage-badges site site-data site-dev \
+	    coverage coverage-python coverage-js coverage-badges site site-data site-dev site-manifest \
 	    image run up down logs push scan scan-image version helm-lint helm-template helm-install
 
 help: ## Show this help
@@ -112,10 +112,14 @@ site-data: ## Run the tests and give their results to the tests page of the webs
 	$(DENO) test --junit-path=site/data/js/junit.xml --coverage=site/data/js/raw tests/js
 	$(DENO) coverage site/data/js/raw $(JS_COV) --lcov --output=site/data/js/lcov.info
 
-site-dev: ## Run the website with auto-reload (needs Bun)
+site-manifest: ## Render the chart for `kubectl apply`, served by the website (TAG: version of the image)
+	@{ echo "# Platine $(TAG), rendered from its Helm chart: kubectl apply -n platine -f this-file"; \
+	    helm template platine $(CHART) --namespace platine --skip-tests --set image.tag=$(TAG); } > site/static/kubernetes.yaml
+
+site-dev: site-manifest ## Run the website with auto-reload (needs Bun)
 	cd site && bun install && bun run dev
 
-site: ## Check and build the website in site/build (needs Bun)
+site: site-manifest ## Check and build the website in site/build (needs Bun)
 	cd site && bun install --frozen-lockfile && bun run check && bun test && bun run build
 
 # --- Container ---------------------------------------------------------------

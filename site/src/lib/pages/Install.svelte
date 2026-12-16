@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Command from '#lib/Command.svelte';
+	import compose from '#lib/files/compose.yaml?raw';
 	import Meta from '#lib/Meta.svelte';
 	import Record from '#lib/Record.svelte';
 	import { COMMANDS } from '#lib/commands.ts';
@@ -27,14 +28,23 @@
 	<section class="column" data-track>
 		<h2>{text.container.heading}</h2>
 		<Command text={COMMANDS.run} {words} />
-		<p>{text.container.body} {text.container.docker}</p>
+		<p>{text.container.body}</p>
 	</section>
 
 	<section class="column" data-track>
 		<h2>{text.keep.heading}</h2>
 		<p>{text.keep.body}</p>
 		<Command text={COMMANDS.compose} {words} />
-		<p class="soft">{text.keep.after}</p>
+		<details>
+			<summary>{text.keep.file}</summary>
+			<Command text={compose} {words} />
+		</details>
+	</section>
+
+	<section class="column" data-track>
+		<h2>{text.kubernetes.heading}</h2>
+		<p>{text.kubernetes.body}</p>
+		<Command text={COMMANDS.kubernetes} {words} />
 	</section>
 
 	<aside class="column">
@@ -51,12 +61,6 @@
 	<section class="column" data-track>
 		<h2>{text.phone.heading}</h2>
 		<p>{text.phone.body}</p>
-	</section>
-
-	<section class="column" data-track>
-		<h2>{text.kubernetes.heading}</h2>
-		<p>{text.kubernetes.body}</p>
-		<Command text={COMMANDS.helm} {words} />
 	</section>
 
 	<section class="settings" data-track>
@@ -117,6 +121,23 @@
 	aside h2 {
 		color: inherit;
 		font-size: 1.375rem;
+	}
+
+	details {
+		min-width: 0;
+	}
+
+	summary {
+		width: fit-content;
+		font-weight: 640;
+		text-decoration: underline;
+		text-decoration-thickness: 0.08em;
+		text-underline-offset: 0.18em;
+		cursor: pointer;
+	}
+
+	details[open] summary {
+		margin-bottom: 12px;
 	}
 
 	.settings {

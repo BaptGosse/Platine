@@ -1,0 +1,22 @@
+# Platine: docker compose up -d, or podman compose up -d, then http://localhost:8320
+name: platine
+services:
+  platine:
+    image: ghcr.io/baptgosse/platine:latest
+    ports:
+      # This machine only. Replace 127.0.0.1 with 0.0.0.0 to open it to your network.
+      - "127.0.0.1:8320:8320"
+    # Only /tmp can be written to: conversions stay in memory, and go away with the container.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=2g,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    environment:
+      PLATINE_FILE_TTL: "3600" # seconds before a finished MP3 is deleted
+      # Ask for a password, as soon as someone else can reach Platine:
+      # PLATINE_AUTH_USERNAME: "me"
+      # PLATINE_AUTH_PASSWORD: "change-me"
