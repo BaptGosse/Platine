@@ -233,6 +233,44 @@ Conversions are kept in memory: stay at **one replica**.
 > (`auth.enabled` in the chart, `PLATINE_AUTH_PASSWORD` otherwise) and do not advertise it: a conversion site
 > open to everyone is exactly what rights holders go after.
 
+## Check the signature
+
+Everything Platine publishes is signed without a key by the CI of this repository, with
+[Sigstore](https://www.sigstore.dev): the image, the chart and the files of each release. You need
+[cosign](https://docs.sigstore.dev/cosign/system_config/installation/) and the
+[GitHub CLI](https://cli.github.com). Each command fails when the signature is missing or was made by
+another workflow.
+
+```bash
+cosign verify ghcr.io/baptgosse/platine:latest \
+  --certificate-identity https://github.com/BaptGosse/Platine/.github/workflows/ci.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+gh attestation verify oci://ghcr.io/baptgosse/platine:latest --repo BaptGosse/Platine
+```
+
+The chart, in the registry, and a file of a release:
+
+```bash
+cosign verify ghcr.io/baptgosse/charts/platine:2.0.6 \
+  --certificate-identity https://github.com/BaptGosse/Platine/.github/workflows/ci.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+gh release download v2.0.6 --repo BaptGosse/Platine --pattern '*.sbom.cdx.json'
+gh attestation verify platine-2.0.6.sbom.cdx.json --repo BaptGosse/Platine
+```
+
+The chart served by the [Helm repository](https://helm.baptgosse.eu) also carries a PGP signature, which Helm
+checks by itself with the public key (fingerprint `81F9 713F F802 032E 525D 7450 016A 2782 9811 841F`):
+
+```bash
+curl -fsSLO https://helm.baptgosse.eu/baptgosse.gpg
+helm pull platine --repo https://helm.baptgosse.eu --version 2.0.6 --verify --keyring baptgosse.gpg
+```
+
+`helm install platine platine --repo https://helm.baptgosse.eu --verify --keyring baptgosse.gpg` verifies the
+package before installing it.
+
 ## Releases
 
 Every push on `main` that passes CI is a release, numbered automatically: the last tag plus one patch
@@ -242,6 +280,10 @@ Every push on `main` that passes CI is a release, numbered automatically: the la
 - the Helm chart `oci://ghcr.io/baptgosse/charts/platine` in version 2.0.2;
 - the `v2.0.2` tag and its [GitHub release](https://github.com/BaptGosse/Platine/releases), with the changes,
   the chart package and the SBOM of the image (CycloneDX).
+
+The image (by its digest), the chart and the files of the release are signed, and their
+build provenance and the SBOM of the image are attested. The last step of the release checks all of it and fails
+when something is missing: see [Check the signature](#check-the-signature).
 
 A push that only changes the website, this README or the CI publishes the website, and no new version of Platine.
 

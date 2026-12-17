@@ -44,6 +44,33 @@ helm upgrade --install platine charts/platine -n platine --create-namespace \
   --set image.repository=localhost/platine --set image.tag=dev --set image.pullPolicy=Never
 ```
 
+## Check the signature
+
+The chart in the registry is signed without a key by the CI of Platine, with
+[Sigstore](https://www.sigstore.dev). With [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
+and the [GitHub CLI](https://cli.github.com), each command failing when the signature is missing or comes from
+another workflow:
+
+```bash
+cosign verify ghcr.io/baptgosse/charts/platine:2.0.6 \
+  --certificate-identity https://github.com/BaptGosse/Platine/.github/workflows/ci.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+gh attestation verify oci://ghcr.io/baptgosse/charts/platine:2.0.6 --repo BaptGosse/Platine
+```
+
+The same chart is served by the [Helm repository](https://helm.baptgosse.eu), with a PGP signature that Helm
+checks itself (key fingerprint `81F9 713F F802 032E 525D 7450 016A 2782 9811 841F`):
+
+```bash
+curl -fsSLO https://helm.baptgosse.eu/baptgosse.gpg
+helm pull platine --repo https://helm.baptgosse.eu --version 2.0.6 --verify --keyring baptgosse.gpg
+```
+
+`helm install platine platine --repo https://helm.baptgosse.eu --verify --keyring baptgosse.gpg` verifies the
+package before installing it. The image is signed too:
+[Check the signature](../../README.md#check-the-signature).
+
 ## Examples
 
 Exposed through the Gateway API, with a password and a NetworkPolicy:
