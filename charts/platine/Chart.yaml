@@ -1,6 +1,6 @@
 apiVersion: v2
 name: platine
-description: Platine - paste a link (YouTube, YouTube Music, SoundCloud, Spotify...), get a 320 kbps MP3. yt-dlp + ffmpeg + FastAPI.
+description: Platine turns a link from YouTube, YouTube Music, SoundCloud or Spotify into a 320 kbit/s MP3. It runs yt-dlp and ffmpeg behind a small web interface.
 type: application
 version: 2.0.0
 appVersion: "2.0.0"
@@ -16,3 +16,27 @@ keywords:
   - soundcloud
   - spotify
   - downloader
+maintainers:
+  - name: Baptiste Gosselin
+    email: personal@baptiste-gosselin.fr
+    url: https://github.com/BaptGosse
+annotations:
+  artifacthub.io/license: MIT
+  artifacthub.io/category: web-applications
+  artifacthub.io/links: |
+    - name: Website
+      url: https://platine.baptgosse.eu
+    - name: Source
+      url: https://github.com/BaptGosse/Platine
+    - name: Container image
+      url: https://github.com/BaptGosse/Platine/pkgs/container/platine
+    - name: Releases
+      url: https://github.com/BaptGosse/Platine/releases
+  artifacthub.io/images: |
+    - name: platine
+      image: ghcr.io/baptgosse/platine:2.0.0
+      platforms:
+        - linux/amd64
+  artifacthub.io/signKey: |
+    fingerprint: 81F9713FF802032E525D7450016A27829811841F
+    url: https://helm.baptgosse.eu/baptgosse.asc
