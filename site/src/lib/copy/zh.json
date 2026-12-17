@@ -178,6 +178,10 @@
 			"heading": "在 Kubernetes 上",
 			"body": "这个 chart 提供 Ingress 或 Gateway API 路由、拦截内部地址的网络策略，以及 Prometheus 指标。请只保留一个副本：转换任务保存在内存中。用 Helm 可以调整所有设置，用 kubectl 则直接安装带默认设置的现成清单。"
 		},
+		"verify": {
+			"heading": "验证签名",
+			"body": "镜像、chart 以及每个版本的文件，都由仓库的 CI 通过 Sigstore 签名。chart 还带有 Helm 可以验证的 PGP 签名，指纹 81F9 713F F802 032E 525D 7450 016A 2782 9811 841F。如果签名缺失或来自别处，每条命令都会失败。"
+		},
 		"warning": {
 			"heading": "只留给自己用",
 			"body": "一旦 Platine 能从互联网访问，就要用 PLATINE_AUTH_PASSWORD 设置密码，在 chart 里则是 auth.enabled。向所有人开放的转换网站，正是版权方追查的对象。"

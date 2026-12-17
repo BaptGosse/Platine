@@ -180,6 +180,10 @@
 			"heading": "En Kubernetes",
 			"body": "El chart ofrece un Ingress o una ruta de Gateway API, una política de red que bloquea las direcciones internas y métricas de Prometheus. Deja una sola réplica: las conversiones viven en memoria. Con Helm puedes ajustarlo todo, kubectl instala un manifiesto ya preparado con los ajustes por defecto."
 		},
+		"verify": {
+			"heading": "Comprobar la firma",
+			"body": "La imagen, el chart y los archivos de cada versión están firmados por la CI del repositorio, con Sigstore. El chart lleva además una firma PGP que Helm sabe comprobar, huella 81F9 713F F802 032E 525D 7450 016A 2782 9811 841F. Cada comando falla si falta la firma o si viene de otro sitio."
+		},
 		"warning": {
 			"heading": "Guárdala para ti",
 			"body": "En cuanto se pueda acceder a Platine desde Internet, pon una contraseña con PLATINE_AUTH_PASSWORD, o auth.enabled en el chart. Un sitio de conversión abierto a todos es justo a lo que apuntan los titulares de derechos."

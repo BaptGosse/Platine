@@ -179,6 +179,10 @@
 			"heading": "Op Kubernetes",
 			"body": "De chart biedt een Ingress of een Gateway API-route, een netwerkbeleid dat interne adressen blokkeert en Prometheus-metrics. Houd het bij één replica: de conversies staan in het geheugen. Met Helm kun je alles instellen, kubectl installeert een kant-en-klaar manifest met de standaardinstellingen."
 		},
+		"verify": {
+			"heading": "De handtekening controleren",
+			"body": "De image, de chart en de bestanden van elke versie worden door de CI van de repository ondertekend, met Sigstore. De chart draagt ook een PGP-handtekening die Helm kan controleren, vingerafdruk 81F9 713F F802 032E 525D 7450 016A 2782 9811 841F. Elk commando mislukt als de handtekening ontbreekt of ergens anders vandaan komt."
+		},
 		"warning": {
 			"heading": "Hou het voor jezelf",
 			"body": "Zodra Platine vanaf internet bereikbaar is, stel je een wachtwoord in met PLATINE_AUTH_PASSWORD, of met auth.enabled in de chart. Een conversiesite die voor iedereen openstaat, is precies waar rechthebbenden achteraan gaan."

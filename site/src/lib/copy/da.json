@@ -179,6 +179,10 @@
 			"heading": "På Kubernetes",
 			"body": "Chartet tilbyder en Ingress eller en Gateway API-rute, en netværkspolitik, der blokerer interne adresser, og Prometheus-metrikker. Behold ét enkelt replika: konverteringerne ligger i hukommelsen. Med Helm kan du indstille alt, kubectl installerer et færdigt manifest med standardindstillingerne."
 		},
+		"verify": {
+			"heading": "Kontroller signaturen",
+			"body": "Imaget, chartet og filerne i hver version er signeret af repositoriets CI med Sigstore. Chartet har også en PGP-signatur, som Helm kan kontrollere, fingeraftryk 81F9 713F F802 032E 525D 7450 016A 2782 9811 841F. Hver kommando fejler, hvis signaturen mangler eller kommer et andet sted fra."
+		},
 		"warning": {
 			"heading": "Hold den for dig selv",
 			"body": "Så snart Platine kan nås fra internettet, skal du sætte en adgangskode med PLATINE_AUTH_PASSWORD eller auth.enabled i chartet. Et konverteringssite, der er åbent for alle, er netop det, rettighedshaverne går efter."

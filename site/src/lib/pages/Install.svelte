@@ -47,6 +47,12 @@
 		<Command text={COMMANDS.kubernetes} {words} />
 	</section>
 
+	<section class="column" data-track>
+		<h2>{text.verify.heading}</h2>
+		<p>{text.verify.body}</p>
+		<Command text={COMMANDS.verify} {words} />
+	</section>
+
 	<aside class="column">
 		<h2>{text.warning.heading}</h2>
 		<p>{text.warning.body}</p>
