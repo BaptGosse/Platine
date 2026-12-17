@@ -2,6 +2,8 @@ name: Platine CI
 
 # Every push on main that passes CI is released: image, Helm chart, tag and GitHub release. The website
 # is published as well. A push that only changes the website, the README or the CI releases nothing else.
+# Everything published is signed without a key by this workflow (Sigstore): the image, the chart and the
+# files of the release. The last step of the release checks the signatures before the run can succeed.
 on:
   push:
     branches: [main]
@@ -22,6 +24,7 @@ env:
   UV_VERSION: "0.13.16"
   BUN_VERSION: "1.4.4"
   TRIVY_VERSION: v0.76.0
+  COSIGN_VERSION: v3.1.6
   KUBECONFORM_IMAGE: ghcr.io/yannh/kubeconform:v0.7.0
   KUBERNETES_VERSION: "1.33.0"
 
@@ -343,13 +346,17 @@ jobs:
             | curl -fsS -X POST -H 'Content-Type: application/json; charset=utf-8' --data @- https://api.indexnow.org/indexnow
 
   image:
-    name: Container image (build, Trivy scan, push)
+    name: Container image (build, Trivy scan, push, sign)
     needs: [version, python, js, helm, security]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
       security-events: write
+      id-token: write # keyless signature (Sigstore)
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     env:
       PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
       VERSION: ${{ needs.version.outputs.version }}
@@ -402,6 +409,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       # Same build again, straight from the builder cache, this time pushed with its tags.
       - name: Push
+        id: push
         if: env.PUSH == 'true'
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -411,6 +419,47 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+      # Everything below is about the digest that was just pushed (the image index), never about a tag.
+      - name: Name of the pushed image
+        id: signed
+        if: env.PUSH == 'true'
+        run: |
+          echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "reference=ghcr.io/${GITHUB_REPOSITORY,,}@${{ steps.push.outputs.digest }}" >> "$GITHUB_OUTPUT"
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: env.PUSH == 'true'
+        with:
+          cosign-release: ${{ env.COSIGN_VERSION }}
+      - name: Sign the image (keyless)
+        if: env.PUSH == 'true'
+        run: cosign sign --yes "${{ steps.signed.outputs.reference }}"
+      - name: SBOM of the pushed image (CycloneDX)
+        if: env.PUSH == 'true'
+        run: >-
+          trivy image --format cyclonedx --output "platine-$VERSION.sbom.cdx.json"
+          "${{ steps.signed.outputs.reference }}"
+      - name: Attest the build provenance of the image
+        if: env.PUSH == 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.signed.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - name: Attest the SBOM of the image
+        if: env.PUSH == 'true'
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
+        with:
+          subject-name: ${{ steps.signed.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          sbom-path: platine-${{ env.VERSION }}.sbom.cdx.json
+          push-to-registry: true
+      # The release attaches this very file, the one that was attested.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.PUSH == 'true' && needs.version.outputs.release == 'true'
+        with:
+          name: image-sbom
+          path: platine-${{ env.VERSION }}.sbom.cdx.json
+          if-no-files-found: error
 
   chart:
     name: Publish Helm chart
@@ -420,20 +469,52 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write # keyless signature (Sigstore)
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: ${{ env.COSIGN_VERSION }}
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Artifact Hub lists the image of the chart: it gets the released version. The chart itself still
+      # defaults to its appVersion (values.yaml leaves image.tag empty).
+      - name: Put the released version in the image annotation
+        run: |
+          sed -i -E "s#(image: ghcr\.io/baptgosse/platine:)[^[:space:]]+#\1$VERSION#" charts/platine/Chart.yaml
+          grep -q "image: ghcr.io/baptgosse/platine:$VERSION\$" charts/platine/Chart.yaml
       - name: Helm package and push to oci://ghcr.io/<owner>/charts
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: push
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          echo "$GH_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           # The chart takes the release version, and defaults to the image pushed just before.
           helm package charts/platine --version "$VERSION" --app-version "$VERSION" --destination dist
-          helm push "dist/platine-$VERSION.tgz" "oci://ghcr.io/$owner/charts"
+          helm lint "dist/platine-$VERSION.tgz"
+          helm template platine "dist/platine-$VERSION.tgz" > /dev/null
+          helm push "dist/platine-$VERSION.tgz" "oci://ghcr.io/$owner/charts" 2>&1 | tee push.log
+          digest=$(sed -n 's/^Digest: //p' push.log)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          {
+            echo "digest=$digest"
+            echo "name=ghcr.io/$owner/charts/platine"
+          } >> "$GITHUB_OUTPUT"
+      - name: Sign the chart (keyless)
+        run: cosign sign --yes "${{ steps.push.outputs.name }}@${{ steps.push.outputs.digest }}"
+      - name: Attest the build provenance of the chart
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.push.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: helm-chart
@@ -443,12 +524,17 @@ jobs:
   release:
     name: GitHub release
     if: needs.version.outputs.release == 'true'
-    needs: [version, chart]
+    needs: [version, image, chart]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: read
+      id-token: write # attestation of the files (Sigstore)
+      attestations: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      IDENTITY: https://github.com/BaptGosse/Platine/.github/workflows/ci.yml@refs/heads/main
+      ISSUER: https://token.actions.githubusercontent.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -472,15 +558,10 @@ jobs:
           name: helm-chart
           path: dist
       - if: steps.latest.outputs.latest == 'true'
-        uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          version: ${{ env.TRIVY_VERSION }}
-          cache: true
-      - if: steps.latest.outputs.latest == 'true'
-        name: SBOM of the published image (CycloneDX)
-        run: >-
-          trivy image --format cyclonedx --output "dist/platine-$VERSION.sbom.cdx.json"
-          "ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION"
+          name: image-sbom
+          path: dist
       - if: steps.latest.outputs.latest == 'true'
         name: Release notes
         run: |
@@ -496,11 +577,24 @@ jobs:
             echo "podman run --rm -p 8320:8320 ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION"
             echo "helm install platine oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts/platine --version $VERSION"
             echo '```'
+            echo
+            echo "## Verify"
+            echo
+            echo '```bash'
+            echo "cosign verify ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION \\"
+            echo "  --certificate-identity $IDENTITY \\"
+            echo "  --certificate-oidc-issuer $ISSUER"
+            echo '```'
             if [ -n "$previous" ]; then
               echo
               echo "**Full changelog**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$previous...v$VERSION"
             fi
           } > notes.md
+      - if: steps.latest.outputs.latest == 'true'
+        name: Attest the files of the release
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
       # Creates the vX.Y.Z tag on this commit. Tags made with GITHUB_TOKEN start no new run.
       - if: steps.latest.outputs.latest == 'true'
         name: Create the release
@@ -509,3 +603,43 @@ jobs:
         run: >-
           gh release create "v$VERSION" dist/*
           --target "$GITHUB_SHA" --title "Platine $VERSION" --notes-file notes.md
+      # Last step: what is published is downloaded or read again from the registry and verified, against
+      # the exact identity of this workflow. The run fails when anything is not signed or attested.
+      - if: steps.latest.outputs.latest == 'true'
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: ${{ env.COSIGN_VERSION }}
+      - if: steps.latest.outputs.latest == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.latest.outputs.latest == 'true'
+        name: Verify what was published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_DIGEST: ${{ needs.image.outputs.digest }}
+          CHART_DIGEST: ${{ needs.chart.outputs.digest }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}@$IMAGE_DIGEST"
+          chart="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts/platine@$CHART_DIGEST"
+          for digest in "$IMAGE_DIGEST" "$CHART_DIGEST"; do
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::missing digest of a published artifact"; exit 1; }
+          done
+          for reference in "$image" "$chart"; do
+            echo "::group::$reference"
+            cosign verify "$reference" --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" > /dev/null
+            gh attestation verify "oci://$reference" --repo "$GITHUB_REPOSITORY" --cert-identity "$IDENTITY" --cert-oidc-issuer "$ISSUER"
+            echo "::endgroup::"
+          done
+          gh attestation verify "oci://$image" --repo "$GITHUB_REPOSITORY" --cert-identity "$IDENTITY" --cert-oidc-issuer "$ISSUER" \
+            --predicate-type https://cyclonedx.org/bom
+          mkdir published
+          gh release download "v$VERSION" --dir published
+          [ -n "$(ls published)" ]
+          for file in published/*; do
+            echo "::group::$file"
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --cert-identity "$IDENTITY" --cert-oidc-issuer "$ISSUER"
+            echo "::endgroup::"
+          done
