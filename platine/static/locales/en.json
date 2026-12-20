@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Paste a YouTube, SoundCloud or Spotify link and get a 320 kbps MP3 with title, artist and cover."
+    "description": "Paste a YouTube, SoundCloud or Spotify link and get a 320 kbps MP3 with title, artist, album, track number and cover."
   },
   "header": {
     "install": "Install the app",
@@ -58,7 +58,7 @@
     "removeLabel": "Remove from the list"
   },
   "footer": {
-    "about": "320 kbps MP3 with title, artist and cover. Files stay available for {{ttl}} after the conversion. For Spotify, the details come from Spotify and the audio from YouTube Music.",
+    "about": "320 kbps MP3 with title, artist, album, track number, genre and cover. Files stay available for {{ttl}} after the conversion. For Spotify, the details come from Spotify and the audio from YouTube Music.",
     "shortcutBefore": "Shortcut: drag",
     "bookmarklet": "Convert with Platine",
     "shortcutAfter": "to your bookmarks bar, then click it from any music or video page.",
@@ -123,6 +123,8 @@
     "invalid_url": "This link is not valid.",
     "drm": "This media is DRM-protected and cannot be downloaded.",
     "private": "This video is private.",
+    "playlist_private": "This playlist is private or does not exist. Platine can read your own with your YouTube session (see the README).",
+    "browser_unreadable": "Could not read the YouTube session of the browser (see the README).",
     "age_restricted": "This media is age-restricted. Add cookies from a signed-in account (see the README).",
     "bot_check": "YouTube is blocking this server with a bot check. Add cookies or a proxy (see the README).",
     "live_not_started": "This live stream has not started yet.",

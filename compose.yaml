@@ -32,7 +32,7 @@ services:
       # Password protection (HTTP Basic), enabled as soon as the password is set:
       # PLATINE_AUTH_USERNAME: "me"
       # PLATINE_AUTH_PASSWORD: "change-me"
-      # Cookies (Netscape export) for content that requires being signed in:
+      # Cookies for private playlists, from `platine cookies cookies.txt --browser firefox` (see the README):
       # PLATINE_COOKIES_FILE: "/etc/platine/cookies.txt"
     # volumes:
     #   # ":Z" relabels for SELinux (Fedora); Docker ignores it without SELinux.

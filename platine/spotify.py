@@ -1,24 +1,25 @@
 """Spotify protects its audio with DRM: read the track details on Spotify, then download
 the same track from YouTube Music and write the Spotify tags into it."""
 
+import contextlib
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from difflib import SequenceMatcher
-from pathlib import Path
+from functools import lru_cache
 from typing import Any
 
 import requests
-from mutagen.id3 import APIC, ID3, TALB, TDRC, TIT2, TPE1, TRCK, ID3NoHeaderError
-from requests.adapters import HTTPAdapter
 from spotify_scraper import NotFoundError, SpotifyClient, SpotifyScraperError
-from urllib3.util import Retry
 from ytmusicapi import YTMusic
 
+from . import http
 from .config import settings
 from .errors import UserError
 from .models import Resolved, Track
+from .tags import Tags, year_if_vague
 
 SPOTIFY_LINK = re.compile(
     r"(?:https?://open\.spotify\.com/(?:intl-[\w-]+/)?|spotify:)(?P<kind>[a-z]+)[/:](?P<id>[A-Za-z0-9]+)"
@@ -35,15 +36,8 @@ class SpotifyTrack:
     title: str
     artists: list[str]
     album: str | None
-    year: int | None
-    track_number: int | None
     duration: float
-    cover_url: str | None
-
-    @property
-    def artist(self) -> str:
-        """Every artist, joined for display and tags."""
-        return ", ".join(self.artists)
+    tags: Tags
 
 
 def is_spotify(url: str) -> bool:
@@ -56,22 +50,57 @@ def _client() -> SpotifyClient:
     return SpotifyClient(proxy=settings.proxy)
 
 
-def _proxies() -> dict[str, str] | None:
-    return {"http": settings.proxy, "https": settings.proxy} if settings.proxy else None
-
-
-def _http_session() -> requests.Session:
-    """HTTP session that retries transient errors (429, 5xx), including YouTube Music POST requests."""
-    session = requests.Session()
-    retry = Retry(total=3, backoff_factor=0.5, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=None)
-    session.mount("https://", HTTPAdapter(max_retries=retry))
-    session.proxies.update(_proxies() or {})
-    return session
-
-
 def _largest_image(images: Iterable[Any] | None) -> str | None:
     images = [i for i in images or () if i.url]
     return max(images, key=lambda i: i.width or 0).url if images else None
+
+
+def _date(released: Any) -> str | None:
+    """Release date. Spotify puts January 1 when it only knows the year: then the year alone."""
+    return year_if_vague(released.date().isoformat()) if released else None
+
+
+def _names(artists: Iterable[Any]) -> str:
+    return ", ".join(a if isinstance(a, str) else a.name for a in artists)
+
+
+def _places(album: Any) -> list[Tags]:
+    """Tags shared by an album, with the place of each of its tracks.
+
+    Spotify numbers the tracks of each disc from 1 without saying which disc it is: a number that
+    does not go up starts the next disc.
+    """
+    places: list[tuple[int, int]] = []
+    disc, previous = 1, 0
+    for t in album.tracks:
+        number = t.track_number or previous + 1
+        if number <= previous:
+            disc += 1
+        places.append((disc, number))
+        previous = number
+    sizes = Counter(disc for disc, _ in places)
+    return [
+        Tags(
+            album=album.name,
+            album_artist=_names(album.artists) or None,
+            track_number=number,
+            track_total=sizes[disc],
+            disc_number=disc,
+            disc_total=len(sizes),
+            date=_date(album.release_date),
+            label=album.label,
+            cover_url=_largest_image(album.images),
+        )
+        for disc, number in places
+    ]
+
+
+@lru_cache(maxsize=64)
+def _album_places(album_id: str) -> dict[str, Tags]:
+    """Place of each track of an album, by track id."""
+    with _client() as client:
+        album = client.get_album(album_id)
+    return {t.id: place for t, place in zip(album.tracks, _places(album), strict=True)}
 
 
 def _track(t: Any, *, album: str | None = None, cover: str | None = None) -> Track:
@@ -79,7 +108,7 @@ def _track(t: Any, *, album: str | None = None, cover: str | None = None) -> Tra
         url=f"https://open.spotify.com/track/{t.id}",
         source="Spotify",
         title=t.name,
-        artist=", ".join(a.name for a in t.artists),
+        artist=_names(t.artists),
         album=album or (t.album.name if t.album else None),
         duration=t.duration_ms / 1000 if t.duration_ms else None,
         thumbnail=cover or _largest_image(t.images or (t.album.images if t.album else ())),
@@ -98,7 +127,12 @@ def resolve(url: str) -> Resolved:
             if kind == "album":
                 album = client.get_album(url)
                 cover = _largest_image(album.images)
-                tracks = [_track(t, album=album.name, cover=cover) for t in album.tracks if t.id]
+                tracks = []
+                for t, place in zip(album.tracks, _places(album), strict=True):
+                    if t.id:
+                        track = _track(t, album=album.name, cover=cover)
+                        track.tags = place
+                        tracks.append(track)
                 return Resolved(tracks[: settings.max_playlist_items], playlist=album.name)
             if kind == "playlist":
                 playlist = client.get_playlist(url, max_tracks=settings.max_playlist_items)
@@ -113,22 +147,30 @@ def resolve(url: str) -> Resolved:
     raise UserError("spotify_unsupported", "Only Spotify tracks, albums and playlists are supported.")
 
 
-def track_meta(spotify_id: str) -> SpotifyTrack:
-    """Full Spotify details of a track: album, year, number and cover."""
+def track_meta(spotify_id: str, *, album_known: bool = False) -> SpotifyTrack:
+    """Full Spotify details of a track. Its place in the album is looked up unless `album_known`."""
     try:
         with _client() as client:
             t = client.get_track(spotify_id)
     except SpotifyScraperError as exc:
         raise UserError("spotify_unavailable", SPOTIFY_UNAVAILABLE) from exc
+    tags = Tags(
+        title=t.name,
+        artist=_names(t.artists),
+        album=t.album.name if t.album else None,
+        date=_date(t.release_date),
+        cover_url=_largest_image(t.images or (t.album.images if t.album else ())),
+    )
+    if t.album and not album_known:
+        with contextlib.suppress(SpotifyScraperError):  # the number alone is below
+            tags = tags.completed_by(_album_places(t.album.id).get(t.id, Tags()))
     return SpotifyTrack(
         id=t.id,
         title=t.name,
         artists=[a.name for a in t.artists],
-        album=t.album.name if t.album else None,
-        year=t.release_date.year if t.release_date else None,
-        track_number=t.track_number,
+        album=tags.album,
         duration=t.duration_ms / 1000,
-        cover_url=_largest_image(t.images or (t.album.images if t.album else ())),
+        tags=tags.completed_by(Tags(track_number=t.track_number)),
     )
 
 
@@ -154,7 +196,7 @@ def _score(result: dict[str, Any], meta: SpotifyTrack) -> float:
 
 def find_on_youtube_music(meta: SpotifyTrack) -> str:
     """YouTube Music link of the recording that best matches `meta`."""
-    ytmusic = YTMusic(requests_session=_http_session())
+    ytmusic = YTMusic(requests_session=http.session())
     query = f"{meta.artists[0] if meta.artists else ''} {meta.title}"
     try:
         # "songs" are the official audio releases; fall back to videos when none fits.
@@ -166,28 +208,3 @@ def find_on_youtube_music(meta: SpotifyTrack) -> str:
     except requests.RequestException as exc:
         raise UserError("ytm_unavailable", "YouTube Music did not respond. Try again in a moment.") from exc
     raise UserError("ytm_no_match", "Track not found on YouTube Music.")
-
-
-def write_tags(mp3: Path, meta: SpotifyTrack) -> None:
-    """Replaces the tags that came from YouTube with the Spotify ones, square cover included."""
-    try:
-        tags = ID3(mp3)
-    except ID3NoHeaderError:
-        tags = ID3()
-    tags.setall("TIT2", [TIT2(encoding=3, text=meta.title)])
-    tags.setall("TPE1", [TPE1(encoding=3, text=meta.artist)])
-    if meta.album:
-        tags.setall("TALB", [TALB(encoding=3, text=meta.album)])
-    if meta.year:
-        tags.setall("TDRC", [TDRC(encoding=3, text=str(meta.year))])
-    if meta.track_number:
-        tags.setall("TRCK", [TRCK(encoding=3, text=str(meta.track_number))])
-    if meta.cover_url:
-        try:
-            cover = _http_session().get(meta.cover_url, timeout=15)
-            cover.raise_for_status()
-        except requests.RequestException:
-            pass  # keep the YouTube cover that is already embedded
-        else:
-            tags.setall("APIC", [APIC(encoding=3, mime="image/jpeg", type=3, desc="Cover", data=cover.content)])
-    tags.save(mp3)

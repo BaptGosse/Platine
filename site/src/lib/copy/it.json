@@ -28,7 +28,7 @@
 		"title": "Platine: convertitore MP3 open source e self-hosted",
 		"description": "App web libera che trasforma un link di YouTube, SoundCloud o Bandcamp in un MP3 a 320 kbps con tag e copertina. Basata su yt-dlp, funziona con Docker.",
 		"heading": "Incolla un link, ottieni l'MP3.",
-		"lead": "Platine è una piccola app web che gira sul tuo computer. Dalle un link di YouTube, SoundCloud, Bandcamp o di centinaia di altri siti, per un brano o per un'intera playlist. Ti restituisce MP3 a 320 kbps, con titolo, artista e copertina.",
+		"lead": "Platine è una piccola app web che gira sul tuo computer. Dalle un link di YouTube, SoundCloud, Bandcamp o di centinaia di altri siti, per un brano o per un'intera playlist. Ti restituisce MP3 a 320 kbps, con titolo, artista, album, numero di traccia e copertina.",
 		"install": "Installa Platine",
 		"source": "Vedi il codice sorgente",
 		"hint": "Afferra il disco per scorrere la pagina.",
@@ -43,11 +43,11 @@
 			"list": [
 				{
 					"name": "YouTube",
-					"body": "Video e playlist."
+					"body": "Video e playlist, anche quelle private."
 				},
 				{
 					"name": "YouTube Music",
-					"body": "Brani, album e playlist."
+					"body": "Brani, album e playlist, anche i brani che ti piacciono."
 				},
 				{
 					"name": "SoundCloud",
@@ -67,7 +67,7 @@
 		},
 		"file": {
 			"heading": "Un file da tenere",
-			"body": "Le informazioni e la copertina sono scritte dentro l'MP3, così finisce subito al posto giusto nella tua libreria musicale.",
+			"body": "Le informazioni e la copertina sono scritte dentro l'MP3, fino al numero di traccia e al genere, così finisce subito al posto giusto nella tua libreria musicale.",
 			"caption": "Elektronomia - Sky High.mp3",
 			"fields": [
 				[
@@ -84,11 +84,15 @@
 				],
 				[
 					"Traccia",
-					"15"
+					"15/50"
 				],
 				[
 					"Anno",
 					"2018"
+				],
+				[
+					"Genere",
+					"Electro, Dance"
 				],
 				[
 					"Copertina",
@@ -170,7 +174,7 @@
 		},
 		"terminal": {
 			"heading": "Nel terminale",
-			"body": "Per la sola riga di comando servono FFmpeg e uv. Dalle tutti i link che vuoi."
+			"body": "Per la sola riga di comando servono FFmpeg e uv. Dalle tutti i link che vuoi. Con --browser legge anche le tue playlist private, con la sessione YouTube del tuo browser."
 		},
 		"phone": {
 			"heading": "Sul tuo telefono",
@@ -231,7 +235,12 @@
 				[
 					"PLATINE_COOKIES_FILE",
 					"",
-					"File cookies.txt, per ciò che richiede di essere connessi"
+					"Sessione YouTube esportata con platine cookies, per le playlist private"
+				],
+				[
+					"PLATINE_COOKIES_BROWSER",
+					"",
+					"Browser da cui prendere la sessione YouTube, fuori da un container"
 				],
 				[
 					"PLATINE_PROXY",

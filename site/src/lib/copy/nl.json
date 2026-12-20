@@ -28,7 +28,7 @@
 		"title": "Platine: opensource MP3-converter voor je eigen server",
 		"description": "Vrije webapp die een link van YouTube, SoundCloud of Bandcamp omzet in een MP3 van 320 kbps met tags en hoes. Gebouwd op yt-dlp, draait met Docker.",
 		"heading": "Plak een link, krijg de MP3.",
-		"lead": "Platine is een kleine webapp die op je eigen computer draait. Geef er een link van YouTube, SoundCloud, Bandcamp of honderden andere sites aan, voor één nummer of een hele playlist. Je krijgt MP3's van 320 kbps terug, met titel, artiest en hoes.",
+		"lead": "Platine is een kleine webapp die op je eigen computer draait. Geef er een link van YouTube, SoundCloud, Bandcamp of honderden andere sites aan, voor één nummer of een hele playlist. Je krijgt MP3's van 320 kbps terug, met titel, artiest, album, tracknummer en hoes.",
 		"install": "Platine installeren",
 		"source": "Bekijk de broncode",
 		"hint": "Pak de plaat vast om door de pagina te bewegen.",
@@ -43,11 +43,11 @@
 			"list": [
 				{
 					"name": "YouTube",
-					"body": "Video's en playlists."
+					"body": "Video's en playlists, ook je privé-playlists."
 				},
 				{
 					"name": "YouTube Music",
-					"body": "Nummers, albums en playlists."
+					"body": "Nummers, albums en playlists, ook je gelikete nummers."
 				},
 				{
 					"name": "SoundCloud",
@@ -67,7 +67,7 @@
 		},
 		"file": {
 			"heading": "Een bestand om te bewaren",
-			"body": "De gegevens en de hoes zitten in de MP3 zelf, dus hij komt meteen op de juiste plek in je muziekbibliotheek terecht.",
+			"body": "De gegevens en de hoes zitten in de MP3 zelf, tot en met het tracknummer en het genre, dus hij komt meteen op de juiste plek in je muziekbibliotheek terecht.",
 			"caption": "Elektronomia - Sky High.mp3",
 			"fields": [
 				[
@@ -84,11 +84,15 @@
 				],
 				[
 					"Nummer",
-					"15"
+					"15/50"
 				],
 				[
 					"Jaar",
 					"2018"
+				],
+				[
+					"Genre",
+					"Electro, Dance"
 				],
 				[
 					"Hoes",
@@ -169,7 +173,7 @@
 		},
 		"terminal": {
 			"heading": "In de terminal",
-			"body": "Alleen voor de opdrachtregel heb je FFmpeg en uv nodig. Geef er zoveel links aan als je wilt."
+			"body": "Alleen voor de opdrachtregel heb je FFmpeg en uv nodig. Geef er zoveel links aan als je wilt. Met --browser leest hij ook je privé-playlists, met de YouTube-sessie van je browser."
 		},
 		"phone": {
 			"heading": "Op je telefoon",
@@ -230,7 +234,12 @@
 				[
 					"PLATINE_COOKIES_FILE",
 					"",
-					"cookies.txt-bestand, voor alles waarvoor je ingelogd moet zijn"
+					"Met platine cookies geëxporteerde YouTube-sessie, voor privé-playlists"
+				],
+				[
+					"PLATINE_COOKIES_BROWSER",
+					"",
+					"Browser waarvan de YouTube-sessie wordt gebruikt, buiten een container"
 				],
 				[
 					"PLATINE_PROXY",

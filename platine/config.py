@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     workdir: Path = Path(tempfile.gettempdir()) / "platine"
     cookies_file: Path | None = None
     """cookies.txt file (Netscape format) for content that requires being signed in."""
+    cookies_browser: str | None = None
+    """Browser to take the YouTube session from ("firefox", "chrome:Profile 1"), for private playlists."""
     proxy: str | None = None
     auth_username: str = "platine"
     auth_password: str | None = None

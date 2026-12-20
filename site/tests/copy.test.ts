@@ -44,7 +44,7 @@ test('house style: simple hyphens, and the brand is always Platine', async () =>
 	for (const code of CODES) {
 		for (const [key, text] of flatten(await read(code))) {
 			expect([code, key, /[\u2013\u2014]/.test(text)]).toEqual([code, key, false]);
-			const prose = text.replace(/platine download|\/tmp\/platine|^platine$/g, '');
+			const prose = text.replace(/platine (download|cookies)|\/tmp\/platine|^platine$/g, '');
 			expect([code, key, /\bplatine\b/.test(prose)]).toEqual([code, key, false]);
 		}
 	}

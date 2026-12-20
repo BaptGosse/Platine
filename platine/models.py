@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field
 from typing import Any
 
+from .tags import Tags
+
 
 @dataclass
 class Track:
@@ -19,6 +21,8 @@ class Track:
     thumbnail: str | None = None
     spotify_id: str | None = None
     """Spotify track: the audio will be looked up on YouTube Music."""
+    tags: Tags = field(default_factory=Tags, repr=False)
+    """What the link already says about the track, such as its place in the album."""
     info: dict[str, Any] | None = field(default=None, repr=False)
     """yt-dlp extraction already done, reused for the download so it is not done twice."""
 

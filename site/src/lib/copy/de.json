@@ -28,7 +28,7 @@
 		"title": "Platine: freier MP3-Konverter zum Selbsthosten",
 		"description": "Freie Web-App, die einen Link von YouTube, SoundCloud oder Bandcamp in eine MP3 mit 320 kbps, Tags und Cover umwandelt. Basiert auf yt-dlp, läuft mit Docker.",
 		"heading": "Link einfügen, MP3 bekommen.",
-		"lead": "Platine ist eine kleine Web-App, die auf deinem eigenen Rechner läuft. Gib ihr einen Link von YouTube, SoundCloud, Bandcamp oder hunderten weiteren Seiten, für einen einzelnen Titel oder eine ganze Playlist. Du bekommst MP3s mit 320 kbps zurück, mit Titel, Interpret und Cover.",
+		"lead": "Platine ist eine kleine Web-App, die auf deinem eigenen Rechner läuft. Gib ihr einen Link von YouTube, SoundCloud, Bandcamp oder hunderten weiteren Seiten, für einen einzelnen Titel oder eine ganze Playlist. Du bekommst MP3s mit 320 kbps zurück, mit Titel, Interpret, Album, Tracknummer und Cover.",
 		"install": "Platine installieren",
 		"source": "Quellcode ansehen",
 		"hint": "Greif dir die Platte, um durch die Seite zu scrollen.",
@@ -43,11 +43,11 @@
 			"list": [
 				{
 					"name": "YouTube",
-					"body": "Videos und Playlists."
+					"body": "Videos und Playlists, auch deine privaten."
 				},
 				{
 					"name": "YouTube Music",
-					"body": "Titel, Alben und Playlists."
+					"body": "Titel, Alben und Playlists, auch deine Lieblingssongs."
 				},
 				{
 					"name": "SoundCloud",
@@ -67,7 +67,7 @@
 		},
 		"file": {
 			"heading": "Eine Datei zum Behalten",
-			"body": "Die Angaben und das Cover stecken in der MP3, sodass sie in deiner Musikbibliothek gleich am richtigen Platz landet.",
+			"body": "Die Angaben und das Cover stecken in der MP3, bis hin zu Tracknummer und Genre, sodass sie in deiner Musikbibliothek gleich am richtigen Platz landet.",
 			"caption": "Elektronomia - Sky High.mp3",
 			"fields": [
 				[
@@ -84,11 +84,15 @@
 				],
 				[
 					"Track",
-					"15"
+					"15/50"
 				],
 				[
 					"Jahr",
 					"2018"
+				],
+				[
+					"Genre",
+					"Electro, Dance"
 				],
 				[
 					"Cover",
@@ -169,7 +173,7 @@
 		},
 		"terminal": {
 			"heading": "Im Terminal",
-			"body": "Nur für die Kommandozeile brauchst du FFmpeg und uv. Gib ihr so viele Links, wie du willst."
+			"body": "Nur für die Kommandozeile brauchst du FFmpeg und uv. Gib ihr so viele Links, wie du willst. Mit --browser liest sie auch deine privaten Playlists, mit der YouTube-Sitzung deines Browsers."
 		},
 		"phone": {
 			"heading": "Auf dem Smartphone",
@@ -230,7 +234,12 @@
 				[
 					"PLATINE_COOKIES_FILE",
 					"",
-					"cookies.txt-Datei, für alles, was eine Anmeldung verlangt"
+					"Mit platine cookies exportierte YouTube-Sitzung, für private Playlists"
+				],
+				[
+					"PLATINE_COOKIES_BROWSER",
+					"",
+					"Browser, dessen YouTube-Sitzung genutzt wird, außerhalb eines Containers"
 				],
 				[
 					"PLATINE_PROXY",

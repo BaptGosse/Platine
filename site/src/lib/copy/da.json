@@ -28,7 +28,7 @@
 		"title": "Platine: fri MP3-konverter, du selv hoster",
 		"description": "Fri webapp, der gør et link fra YouTube, SoundCloud eller Bandcamp til en MP3 på 320 kbps med tags og cover. Bygget på yt-dlp, kører med Docker.",
 		"heading": "Indsæt et link, få MP3'en.",
-		"lead": "Platine er en lille webapp, der kører på din egen maskine. Giv den et link fra YouTube, SoundCloud, Bandcamp eller hundredvis af andre sider, til ét nummer eller en hel playliste. Du får MP3-filer på 320 kbps tilbage med titel, kunstner og cover.",
+		"lead": "Platine er en lille webapp, der kører på din egen maskine. Giv den et link fra YouTube, SoundCloud, Bandcamp eller hundredvis af andre sider, til ét nummer eller en hel playliste. Du får MP3-filer på 320 kbps tilbage med titel, kunstner, album, spornummer og cover.",
 		"install": "Installer Platine",
 		"source": "Se kildekoden",
 		"hint": "Tag fat i pladen for at bevæge dig rundt på siden.",
@@ -43,11 +43,11 @@
 			"list": [
 				{
 					"name": "YouTube",
-					"body": "Videoer og playlister."
+					"body": "Videoer og playlister, også de private."
 				},
 				{
 					"name": "YouTube Music",
-					"body": "Numre, album og playlister."
+					"body": "Numre, album og playlister, også dem, du har liket."
 				},
 				{
 					"name": "SoundCloud",
@@ -67,7 +67,7 @@
 		},
 		"file": {
 			"heading": "En fil, du kan beholde",
-			"body": "Oplysningerne og coveret er skrevet ind i selve MP3-filen, så den havner det rigtige sted i dit musikbibliotek.",
+			"body": "Oplysningerne og coveret er skrevet ind i selve MP3-filen, helt ned til spornummer og genre, så den havner det rigtige sted i dit musikbibliotek.",
 			"caption": "Elektronomia - Sky High.mp3",
 			"fields": [
 				[
@@ -84,11 +84,15 @@
 				],
 				[
 					"Nummer",
-					"15"
+					"15/50"
 				],
 				[
 					"År",
 					"2018"
+				],
+				[
+					"Genre",
+					"Electro, Dance"
 				],
 				[
 					"Cover",
@@ -169,7 +173,7 @@
 		},
 		"terminal": {
 			"heading": "I terminalen",
-			"body": "Til kommandolinjen alene skal du bruge FFmpeg og uv. Giv den lige så mange links, du vil."
+			"body": "Til kommandolinjen alene skal du bruge FFmpeg og uv. Giv den lige så mange links, du vil. Med --browser læser den også dine private playlister med YouTube-sessionen fra din browser."
 		},
 		"phone": {
 			"heading": "På din telefon",
@@ -230,7 +234,12 @@
 				[
 					"PLATINE_COOKIES_FILE",
 					"",
-					"cookies.txt-fil til det, der kræver login"
+					"YouTube-session eksporteret med platine cookies, til private playlister"
+				],
+				[
+					"PLATINE_COOKIES_BROWSER",
+					"",
+					"Browser, hvis YouTube-session bruges, uden for en container"
 				],
 				[
 					"PLATINE_PROXY",

@@ -20,6 +20,10 @@ dependencies = [
     "rich>=15",
 ]
 
+[project.optional-dependencies]
+# Reads the cookies of Chromium based browsers, encrypted in the system keyring (`--browser chrome`).
+keyring = ["yt-dlp[secretstorage]"]
+
 [project.scripts]
 platine = "platine.cli:app"
 

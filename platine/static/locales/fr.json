@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Colle un lien YouTube, SoundCloud ou Spotify et récupère un MP3 320 kbps avec titre, artiste et pochette."
+    "description": "Colle un lien YouTube, SoundCloud ou Spotify et récupère un MP3 320 kbps avec titre, artiste, album, numéro de piste et pochette."
   },
   "header": {
     "install": "Installer l'app",
@@ -61,7 +61,7 @@
     "removeLabel": "Retirer de la liste"
   },
   "footer": {
-    "about": "MP3 320 kbps avec titre, artiste et pochette. Les fichiers restent disponibles {{ttl}} après la conversion. Pour Spotify, les infos viennent de Spotify et le son de YouTube Music.",
+    "about": "MP3 320 kbps avec titre, artiste, album, numéro de piste, genre et pochette. Les fichiers restent disponibles {{ttl}} après la conversion. Pour Spotify, les infos viennent de Spotify et le son de YouTube Music.",
     "shortcutBefore": "Raccourci : glisse",
     "bookmarklet": "Convertir avec Platine",
     "shortcutAfter": "dans ta barre de favoris, puis clique dessus depuis n'importe quelle page de musique ou de vidéo.",
@@ -128,6 +128,8 @@
     "invalid_url": "Ce lien n'est pas valide.",
     "drm": "Ce média est protégé par DRM : impossible de le récupérer.",
     "private": "Cette vidéo est privée.",
+    "playlist_private": "Cette playlist est privée ou n'existe pas. Platine peut lire les tiennes avec ta session YouTube (voir le README).",
+    "browser_unreadable": "Impossible de lire la session YouTube du navigateur (voir le README).",
     "age_restricted": "Ce média a une limite d'âge. Ajoute les cookies d'un compte connecté (voir le README).",
     "bot_check": "YouTube bloque ce serveur avec une vérification anti-robot. Ajoute des cookies ou un proxy (voir le README).",
     "live_not_started": "Ce direct n'a pas encore commencé.",

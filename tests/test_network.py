@@ -29,3 +29,5 @@ def test_real_conversion_is_a_tagged_320_kbps_mp3(url: str, title: str, tmp_path
     tags = ID3(mp3)
     assert title in str(tags["TIT2"])
     assert tags.getall("APIC"), "missing cover"
+    if "spotify" in url:
+        assert str(tags["TRCK"]) == "15/50"

@@ -21,6 +21,6 @@ export const COMMANDS = {
 		Chart: cosign(`${CHART.replace('oci://', '')}:${CHART_VERSION}`),
 		Helm: `curl -fsSLO ${HELM_REPOSITORY}/baptgosse.gpg\nhelm pull platine --repo ${HELM_REPOSITORY} --version ${CHART_VERSION} --verify --keyring baptgosse.gpg`
 	},
-	tool: `uv tool install git+${REPOSITORY_URL}\nplatine download "LINK" -o ~/Music`,
+	tool: `uv tool install git+${REPOSITORY_URL}\nplatine download "LINK" -o ~/Music\nplatine download --browser firefox "https://music.youtube.com/playlist?list=LM"`,
 	update: engines((engine) => `${engine} pull ${IMAGE}`)
 } satisfies Record<string, Commands>;

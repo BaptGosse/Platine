@@ -33,6 +33,12 @@ KNOWN_ERRORS = [
     ("DRM", "drm", "This media is DRM-protected and cannot be downloaded."),
     ("Private video", "private", "This video is private."),
     (
+        "playlist does not exist",
+        "playlist_private",
+        "This playlist is private or does not exist. Platine can read your own with your YouTube session "
+        "(see the README).",
+    ),
+    (
         "confirm your age",
         "age_restricted",
         "This media is age-restricted. Add cookies from a signed-in account (see the README).",

@@ -1,17 +1,15 @@
 from datetime import UTC, datetime
-from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, ClassVar
 
 import pytest
 import requests
-import responses
-from mutagen.id3 import ID3
 from spotify_scraper import NotFoundError, SpotifyScraperError
 
 from platine import spotify
 from platine.config import settings
 from platine.errors import UserError
+from platine.tags import Tags
 
 COVER = "https://i.scdn.co/image/discovery640"
 
@@ -32,7 +30,7 @@ def sp_track(track_id: str = "t1", name: str = "One More Time", **extra: Any) ->
 
 def sp_album() -> SimpleNamespace:
     images = (SimpleNamespace(url="small", width=64), SimpleNamespace(url=COVER, width=640))
-    return SimpleNamespace(name="Discovery", images=images)
+    return SimpleNamespace(id="x", name="Discovery", images=images)
 
 
 class FakeClient:
@@ -40,7 +38,15 @@ class FakeClient:
     album = SimpleNamespace(
         name="Discovery",
         images=sp_album().images,
-        tracks=[sp_track("a"), sp_track("b", "Aerodynamic", duration_ms=None), sp_track("")],
+        artists=(SimpleNamespace(name="Daft Punk"),),
+        release_date=datetime(2001, 3, 12, tzinfo=UTC),
+        label="Virgin",
+        tracks=[
+            sp_track("t1"),
+            sp_track("b", "Aerodynamic", duration_ms=None),
+            sp_track(""),
+            sp_track("d", track_number=1),
+        ],
     )
     playlist = SimpleNamespace(name="Top", tracks=[SimpleNamespace(track=sp_track("p1")), SimpleNamespace(track=None)])
     error: Exception | None = None
@@ -108,7 +114,7 @@ def test_resolve_track(client: type[FakeClient], monkeypatch: pytest.MonkeyPatch
 def test_resolve_album_uses_the_album_cover_and_skips_tracks_without_id(client: type[FakeClient]) -> None:
     resolved = spotify.resolve("https://open.spotify.com/album/x")
     assert resolved.playlist == "Discovery"
-    assert [t.title for t in resolved.tracks] == ["One More Time", "Aerodynamic"]
+    assert [t.title for t in resolved.tracks] == ["One More Time", "Aerodynamic", "One More Time"]
     assert {t.thumbnail for t in resolved.tracks} == {COVER}
     assert resolved.tracks[1].duration is None
 
@@ -140,13 +146,49 @@ def test_resolve_translates_spotify_errors(client: type[FakeClient], error: Exce
 
 def test_track_meta(client: type[FakeClient]) -> None:
     meta = spotify.track_meta("t1")
-    assert (meta.album, meta.year, meta.track_number, meta.cover_url) == ("Discovery", 2001, 1, COVER)
+    assert meta.tags == Tags(
+        title="One More Time", artist="Daft Punk", album="Discovery", album_artist="Daft Punk",
+        track_number=1, track_total=3, disc_number=1, disc_total=2, date="2001-03-12", label="Virgin", cover_url=COVER,
+    )  # fmt: skip
+
+
+def test_album_tracks_know_their_disc(client: type[FakeClient]) -> None:
+    tracks = spotify.resolve("https://open.spotify.com/album/x").tracks
+    assert [(t.tags.disc_number, t.tags.track_number, t.tags.track_total) for t in tracks] == [
+        (1, 1, 3),
+        (1, 2, 3),
+        (2, 1, 1),
+    ]
+
+
+def test_track_meta_does_not_look_the_album_up_when_it_is_known(
+    client: type[FakeClient], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(FakeClient, "get_album", None)
+    assert spotify.track_meta("t1", album_known=True).tags.track_number == 1
+
+
+def test_track_meta_goes_on_without_the_album(client: type[FakeClient], monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(self: FakeClient, value: str) -> None:
+        raise SpotifyScraperError("boom")
+
+    monkeypatch.setattr(FakeClient, "get_album", broken)
+    tags = spotify.track_meta("t1").tags
+    assert (tags.track_number, tags.track_total, tags.album) == (1, None, "Discovery")
+
+
+@pytest.mark.parametrize(
+    ("released", "date"),
+    [(datetime(2018, 1, 1, tzinfo=UTC), "2018"), (datetime(2023, 5, 12, tzinfo=UTC), "2023-05-12")],
+)
+def test_dates_known_to_the_year_only_stay_a_year(released: datetime, date: str) -> None:
+    assert spotify._date(released) == date
 
 
 def test_track_meta_without_album_or_date(client: type[FakeClient], monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(FakeClient, "track", sp_track())
     meta = spotify.track_meta("t1")
-    assert (meta.album, meta.year, meta.cover_url) == (None, None, None)
+    assert meta.tags == Tags(title="One More Time", artist="Daft Punk")
 
 
 def test_track_meta_translates_spotify_errors(client: type[FakeClient]) -> None:
@@ -159,7 +201,7 @@ def test_track_meta_translates_spotify_errors(client: type[FakeClient]) -> None:
 def meta(**overrides: Any) -> spotify.SpotifyTrack:
     fields: dict[str, Any] = {
         "id": "t1", "title": "One More Time", "artists": ["Daft Punk"], "album": "Discovery",
-        "year": 2001, "track_number": 1, "duration": 320.4, "cover_url": COVER,
+        "duration": 320.4, "tags": Tags(),
     }  # fmt: skip
     return spotify.SpotifyTrack(**(fields | overrides))
 
@@ -231,42 +273,3 @@ def test_match_translates_network_errors(monkeypatch: pytest.MonkeyPatch) -> Non
     with pytest.raises(UserError) as caught:
         spotify.find_on_youtube_music(meta())
     assert caught.value.code == "ytm_unavailable"
-
-
-def test_http_session_retries_and_uses_the_proxy(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(settings, "proxy", "http://proxy:3128")
-    session = spotify._http_session()
-    assert session.proxies == {"http": "http://proxy:3128", "https": "http://proxy:3128"}
-    retries = session.get_adapter("https://music.youtube.com").max_retries  # type: ignore[attr-defined]
-    assert retries.total == 3 and 429 in retries.status_forcelist
-
-
-@responses.activate
-def test_write_tags_replaces_youtube_tags_with_spotify_ones(tmp_path: Path) -> None:
-    responses.get(COVER, body=b"\xff\xd8jpeg", content_type="image/jpeg")
-    mp3 = tmp_path / "a.mp3"
-    mp3.write_bytes(b"\xff\xfb\x90\x00" * 64)
-    spotify.write_tags(mp3, meta(artists=["Olivia Rodrigo", "Chappell Roan"]))
-    tags = ID3(mp3)
-    assert str(tags["TIT2"]) == "One More Time"
-    assert str(tags["TPE1"]) == "Olivia Rodrigo, Chappell Roan"
-    assert (str(tags["TALB"]), str(tags["TDRC"]), str(tags["TRCK"])) == ("Discovery", "2001", "1")
-    assert tags.getall("APIC")[0].data == b"\xff\xd8jpeg"
-
-
-@responses.activate
-def test_write_tags_keeps_going_when_the_cover_cannot_be_downloaded(tmp_path: Path) -> None:
-    responses.get(COVER, status=404)
-    mp3 = tmp_path / "a.mp3"
-    mp3.write_bytes(b"\xff\xfb\x90\x00" * 64)
-    spotify.write_tags(mp3, meta(album=None, year=None, track_number=None))
-    tags = ID3(mp3)
-    assert str(tags["TIT2"]) == "One More Time"
-    assert not tags.getall("APIC") and "TALB" not in tags
-
-
-def test_write_tags_without_cover_keeps_the_existing_one(tmp_path: Path) -> None:
-    mp3 = tmp_path / "a.mp3"
-    mp3.write_bytes(b"\xff\xfb\x90\x00" * 64)
-    spotify.write_tags(mp3, meta(cover_url=None))
-    assert not ID3(mp3).getall("APIC")

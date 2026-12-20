@@ -1,3 +1,4 @@
+import logging
 import runpy
 import sys
 from pathlib import Path
@@ -7,6 +8,7 @@ import pytest
 from typer.testing import CliRunner
 
 from platine import cli
+from platine.config import settings
 from platine.errors import UserError
 from platine.models import Resolved, Track
 
@@ -104,3 +106,33 @@ def test_python_dash_m_runs_the_cli(monkeypatch: pytest.MonkeyPatch, capsys: pyt
         runpy.run_module("platine", run_name="__main__")
     assert exited.value.code == 0
     assert "Paste a link" in capsys.readouterr().out
+
+
+def test_download_limit_and_browser_options(tmp_path: Path) -> None:
+    args = ["download", "https://youtu.be/x", "-o", str(tmp_path), "--limit", "500", "--browser", "zen"]
+    assert runner.invoke(cli.app, args).exit_code == 0
+    assert (settings.max_playlist_items, settings.cookies_browser) == (500, "zen")
+    assert logging.getLogger("platine").level == logging.CRITICAL
+
+
+def test_cookies_exports_the_youtube_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    target = tmp_path / "cookies.txt"
+
+    def export(browser: str, output: Path) -> int:
+        output.write_text("cookies")
+        return {"zen": 3, "lynx": 0}[browser]
+
+    monkeypatch.setattr(cli.ytdlp, "export_session", export)
+    done = runner.invoke(cli.app, ["cookies", str(target), "--browser", "zen"])
+    assert done.exit_code == 0 and "3 youtube.com cookies" in done.output and target.exists()
+    signed_out = runner.invoke(cli.app, ["cookies", str(target), "--browser", "lynx"])
+    assert signed_out.exit_code == 1 and "not signed in" in signed_out.output and not target.exists()
+
+
+def test_cookies_explains_an_unreadable_browser(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(browser: str, output: Path) -> int:
+        raise UserError("browser_unreadable", "Could not read the YouTube session of zen")
+
+    monkeypatch.setattr(cli.ytdlp, "export_session", broken)
+    result = runner.invoke(cli.app, ["cookies", str(tmp_path / "c.txt"), "--browser", "zen"])
+    assert result.exit_code == 1 and "Could not read" in result.output

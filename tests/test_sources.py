@@ -1,6 +1,7 @@
 import pytest
+from yt_dlp.utils import DownloadError
 
-from platine import sources
+from platine import errors, sources, ytdlp
 from platine.config import settings
 from platine.errors import UserError
 from platine.models import Resolved, Track
@@ -105,3 +106,60 @@ def test_resolve_hands_spotify_links_to_the_spotify_module(monkeypatch: pytest.M
     monkeypatch.setattr(sources.spotify, "resolve", lambda url: expected)
     assert sources.resolve("https://open.spotify.com/track/x") is expected
     assert sources.resolve("spotify:track:x") is expected
+
+
+@pytest.mark.parametrize(
+    ("details", "total"),
+    [
+        ({"id": "OLAK5uy_x", "title": "Album - Discovery", "playlist_count": 14}, 14),
+        ({"extractor_key": "BandcampAlbum", "title": "Discovery"}, 2),
+        ({"album_type": "ep", "title": "Discovery"}, 2),
+    ],
+)
+def test_resolve_album_numbers_its_tracks(
+    fake_ydl: type[FakeYoutubeDL], details: dict[str, object], total: int
+) -> None:
+    entries = [{"url": f"https://example.com/{n}", "title": f"Track {n}"} for n in (1, 2)]
+    fake_ydl.results = [{"_type": "playlist", "album_artist": "Daft Punk", "entries": entries, **details}]
+    resolved = sources.resolve("https://example.com/album")
+    assert resolved.playlist == "Discovery"
+    assert all(t.tags.album_artist == "Daft Punk" for t in resolved.tracks)
+    assert [(t.tags.track_number, t.tags.track_total) for t in resolved.tracks] == [(1, total), (2, total)]
+
+
+def test_total_is_unknown_when_the_limit_cuts_the_album(
+    fake_ydl: type[FakeYoutubeDL], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "max_playlist_items", 1)
+    entries = [{"url": f"https://example.com/{n}"} for n in (1, 2)]
+    fake_ydl.results = [{"_type": "playlist", "album_type": "album", "entries": entries}]
+    assert sources.resolve("https://example.com/album").tracks[0].tags.track_total is None
+
+
+def test_private_playlist_needs_the_browser_session(
+    fake_ydl: type[FakeYoutubeDL], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    refusal = DownloadError("ERROR: [youtube:tab] LL: YouTube said: The playlist does not exist.")
+    liked = "https://www.youtube.com/playlist?list=LL"
+    fake_ydl.results = [refusal]
+    with pytest.raises(DownloadError) as caught:
+        sources.resolve(liked)
+    assert errors.explain(caught.value).code == "playlist_private"
+
+    monkeypatch.setattr(settings, "cookies_browser", "zen")
+    monkeypatch.setattr(ytdlp, "export_session", lambda browser, target: 1)
+    entries = [{"url": "https://www.youtube.com/watch?v=1", "title": "Liked"}]
+    fake_ydl.results = [refusal, {"_type": "playlist", "id": "LL", "title": "Liked videos", "entries": entries}]
+    resolved = sources.resolve(liked)
+    assert [(t.title, t.tags.track_number) for t in resolved.tracks] == [("Liked", None)]
+    anonymous, signed_in = fake_ydl.instances[-2:]
+    assert anonymous.opts["logger"].muted and not signed_in.opts["logger"].muted
+
+
+def test_details_read_with_the_session_are_not_reused(
+    fake_ydl: type[FakeYoutubeDL], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "cookies_browser", "zen")
+    monkeypatch.setattr(ytdlp, "export_session", lambda browser, target: 1)
+    fake_ydl.results = [DownloadError("Private video"), video_info()]
+    assert sources.resolve("https://www.youtube.com/watch?v=dQw4w9WgXcQ").tracks[0].info is None

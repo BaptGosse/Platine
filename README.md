@@ -30,6 +30,12 @@ as 320 kbps MP3 files with title, artist, album and cover.</p>
 - **One link is enough**: paste it and the conversion starts. Several links at once, drag and drop, a bookmarklet
   and Android sharing (once the app is installed) work too.
 - **Playlists and albums** are split into tracks, converted in parallel and downloadable as one zip.
+- **Complete tags**: title, artists, album, album artist, track and disc numbers, release date, label and cover,
+  plus the genre and the ISRC code from Deezer, and the writers, first release and identifiers from MusicBrainz
+  (see [Where the tags come from](#where-the-tags-come-from)). Files stay named `Artist - Title.mp3`: music
+  players, and the `#` column of the Windows Explorer, sort an album by its track and disc numbers.
+- **Private playlists**: your YouTube and YouTube Music likes, Watch later or private playlists, read with the
+  session of your own browser, or of a file for a server. See [Private playlists](#private-playlists).
 - **Spotify**: its audio is DRM-protected and cannot be downloaded. Platine reads the track details on Spotify,
   finds the same recording on YouTube Music (title, artists, duration and album are compared), then writes the
   Spotify tags and cover into the MP3.
@@ -38,7 +44,7 @@ as 320 kbps MP3 files with title, artist, album and cover.</p>
 - **French and English** interface, switchable at any time.
 - **Red or dark theme**: follows the system, or a button in the header picks one and remembers it.
 - **Installable app (PWA)**: home screen icon, interface available offline, update offered when a new version is deployed.
-- **Command line**: `platine download LINK...` with progress bars.
+- **Command line**: `platine download LINK...` with progress bars, straight into a folder.
 - **Production ready**: non-root read-only container, Helm chart, Prometheus metrics, optional password,
   cookies and proxy for picky sites.
 
@@ -302,12 +308,71 @@ Every variable is optional.
 | `PLATINE_MAX_QUEUED` | `500` | Waiting conversions beyond which Platine answers "try again later" |
 | `PLATINE_AUTH_PASSWORD` | | Turns on a password (HTTP Basic) for everything except `/healthz` and `/metrics` |
 | `PLATINE_AUTH_USERNAME` | `platine` | Matching user name |
-| `PLATINE_COOKIES_FILE` | | `cookies.txt` file (Netscape format) for content that requires being signed in |
+| `PLATINE_COOKIES_FILE` | | `cookies.txt` file (Netscape format), used only for what requires being signed in: see [Private playlists](#private-playlists) |
+| `PLATINE_COOKIES_BROWSER` | | Browser to take the YouTube session from, such as `firefox`, `zen` or `chrome:Profile 1`: see [Private playlists](#private-playlists) |
 | `PLATINE_PROXY` | | HTTP(S) proxy for every outgoing request |
 | `PLATINE_WORKDIR` | `/tmp/platine` | Work folder for conversions |
 
 YouTube sometimes blocks servers hosted by cloud providers with a bot check. Cookies exported from a signed-in
 browser, or a proxy, solve it.
+
+## Private playlists
+
+Your YouTube likes (`https://www.youtube.com/playlist?list=LL`, every video you liked), your YouTube Music likes
+(`https://music.youtube.com/playlist?list=LM`, music only), Watch later (`list=WL`) and private playlists can only
+be read signed in. On your own computer, Platine borrows the YouTube session of your browser:
+
+```bash
+platine download --browser firefox -n 1000 -o ~/Music "https://www.youtube.com/playlist?list=LL"
+platine serve --browser zen                     # the web interface, with the same session
+```
+
+- **Browsers**: `firefox`, `zen`, `librewolf`, `chrome`, `chromium`, `brave`, `edge`, `opera` and `vivaldi`,
+  with a profile when it is not the default one: `chrome:Profile 1`, or `firefox:/path/to/profile`. Chromium
+  based browsers on Linux keep their cookies encrypted in the system keyring: install Platine with
+  `uv tool install "platine[keyring] @ git+https://github.com/BaptGosse/Platine"` for them.
+- **What is read**: only the cookies of `youtube.com`, copied for each conversion and deleted with it. Your other
+  sites are never touched.
+- **When it is used**: links are read anonymously first. The session only serves for what YouTube refuses
+  otherwise: the list itself, and the tracks that are private, age-restricted or behind a bot check. YouTube may
+  still limit an account it finds too busy, so keep it reasonable.
+- **The command line suits long lists best**: files land in the folder as they are done, without the memory and
+  queue limits of the server (`-n` sets how many tracks to take, 100 by default).
+- **A server shares it**: anyone who can reach `platine serve --browser` can read your private playlists.
+  Keep it on `127.0.0.1`, or set `PLATINE_AUTH_PASSWORD`.
+
+### On a server, or in a container
+
+A Platine that runs elsewhere cannot see your browser: export its YouTube session to a file on your computer, then
+give that file to the server.
+
+```bash
+platine cookies cookies.txt --browser zen       # only the youtube.com cookies, readable by you only
+```
+
+- **Compose** (Podman or Docker): uncomment the `cookies.txt` lines of `compose.yaml`. The container runs as user
+  10001: let it read the file with `podman unshare chown 10001:10001 cookies.txt`, or `sudo chown 10001:10001
+  cookies.txt` with Docker.
+- **Kubernetes**: `kubectl create secret generic platine-cookies --from-file=cookies.txt`, then
+  `--set cookies.existingSecret=platine-cookies` on the chart.
+- **It opens your account**: keep the file private, protect the server with `PLATINE_AUTH_PASSWORD`, and delete the
+  file once you are done.
+- **It expires**: YouTube renews the sessions of a browser from time to time. When private playlists stop working,
+  export the file again.
+
+## Where the tags come from
+
+| Source | Tags |
+| --- | --- |
+| The site of the link (yt-dlp) | Title, artists, album, release date, cover; track number and genre when the site has them |
+| Spotify | Every tag of a Spotify track, including its disc (deduced from the order of the album) and label |
+| YouTube Music | For a song from YouTube: its place in the album, album artist, year and square cover |
+| Deezer (public API, no account) | Genre and ISRC, only when the same title, artist and duration are found |
+| MusicBrainz (open database, from the ISRC) | Composers and lyricists, first release, MusicBrainz identifiers used by Jellyfin, Navidrome or Plex |
+
+A video that is not a released song, such as a vlog or a live, only gets its title, channel, date and thumbnail.
+Platine leaves a tag empty rather than guess it. MusicBrainz takes one request per second: it adds two to three
+seconds to each song, and when it is busy, the song simply goes without its details.
 
 ## Code quality
 
@@ -321,7 +386,7 @@ make site-data site-dev # the website, with the results of the tests of this cop
 make fmt                # fixes the style
 ```
 
-- **Python**: 103 unit tests, 100 % of lines, functions and branches. yt-dlp, Spotify and YouTube Music are faked,
+- **Python**: 139 unit tests, 100 % of lines, functions and branches. yt-dlp, Spotify, YouTube Music, Deezer and MusicBrainz are faked,
   so no network access is needed. Ruff, Pylint (10/10) and mypy all pass.
 - **Interface**: 49 tests run with `deno test` on the application logic (`lib.js`, `component.js`, `i18n.js`),
   100 % covered, plus checks that the French and English translations have the same keys.

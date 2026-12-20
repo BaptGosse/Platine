@@ -28,7 +28,7 @@
 		"title": "Platine：可自托管的免费开源 MP3 转换器",
 		"description": "免费开源的网页应用：把 YouTube、SoundCloud 或 Bandcamp 的链接转换成带标签和封面的 320 kbps MP3。基于 yt-dlp，可用 Docker 运行。",
 		"heading": "粘贴链接，得到 MP3。",
-		"lead": "Platine 是一款小巧的网页应用，在你自己的设备上运行。给它一个来自 YouTube、SoundCloud、Bandcamp 或数百个其他网站的链接，单曲或整个播放列表都行。它会还给你 320 kbps 的 MP3，带有标题、艺术家和封面。",
+		"lead": "Platine 是一款小巧的网页应用，在你自己的设备上运行。给它一个来自 YouTube、SoundCloud、Bandcamp 或数百个其他网站的链接，单曲或整个播放列表都行。它会还给你 320 kbps 的 MP3，带有标题、艺术家、专辑、曲目编号和封面。",
 		"install": "安装 Platine",
 		"source": "查看源代码",
 		"hint": "拖动唱片，浏览整个页面。",
@@ -43,11 +43,11 @@
 			"list": [
 				{
 					"name": "YouTube",
-					"body": "视频和播放列表。"
+					"body": "视频和播放列表，私人列表也可以。"
 				},
 				{
 					"name": "YouTube Music",
-					"body": "单曲、专辑和播放列表。"
+					"body": "单曲、专辑和播放列表，你点赞的歌曲也可以。"
 				},
 				{
 					"name": "SoundCloud",
@@ -67,7 +67,7 @@
 		},
 		"file": {
 			"heading": "一份可以留下的文件",
-			"body": "曲目信息和封面都写进了 MP3 里，所以它会自动归到音乐库中正确的位置。",
+			"body": "曲目信息和封面都写进了 MP3 里，连曲目编号和流派也不例外，所以它会自动归到音乐库中正确的位置。",
 			"caption": "Elektronomia - Sky High.mp3",
 			"fields": [
 				[
@@ -84,11 +84,15 @@
 				],
 				[
 					"音轨",
-					"15"
+					"15/50"
 				],
 				[
 					"年份",
 					"2018"
+				],
+				[
+					"流派",
+					"Electro, Dance"
 				],
 				[
 					"封面",
@@ -168,7 +172,7 @@
 		},
 		"terminal": {
 			"heading": "在终端里",
-			"body": "只用命令行的话，需要 FFmpeg 和 uv。链接想给多少都可以。"
+			"body": "只用命令行的话，需要 FFmpeg 和 uv。链接想给多少都可以。加上 --browser，它还能用你浏览器里的 YouTube 登录状态读取你的私人播放列表。"
 		},
 		"phone": {
 			"heading": "在手机上",
@@ -229,7 +233,12 @@
 				[
 					"PLATINE_COOKIES_FILE",
 					"",
-					"cookies.txt 文件，用于需要登录才能访问的内容"
+					"用 platine cookies 导出的 YouTube 登录状态，用于私人播放列表"
+				],
+				[
+					"PLATINE_COOKIES_BROWSER",
+					"",
+					"提供 YouTube 登录状态的浏览器，仅限不在容器中运行时"
 				],
 				[
 					"PLATINE_PROXY",

@@ -8,10 +8,11 @@ from typing import Any
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import sanitize_filename
 
-from . import spotify, ytdlp
+from . import deezer, musicbrainz, spotify, tags, youtube_music, ytdlp
 from .errors import LIVE_NOT_SUPPORTED, UserError
 from .models import Track
 from .sources import describe
+from .tags import Tags
 
 BITRATE_KBPS = "320"
 
@@ -31,12 +32,15 @@ def _filename(title: str | None, artist: str | None) -> str:
     return sanitize_filename(name)[:180] + ".mp3"
 
 
-def _options(dest: Path, *, quiet: bool, hooks: list[Callable[[dict[str, Any]], None]]) -> dict[str, Any]:
+def _options(
+    dest: Path, *, quiet: bool, session: bool, hooks: list[Callable[[dict[str, Any]], None]]
+) -> dict[str, Any]:
     """yt-dlp options for one track: best audio, 320 kbps MP3, tags and cover."""
     progress_hook, postprocessor_hook = hooks
     return ytdlp.options(
         dest,
         quiet=quiet,
+        session=session,
         format="bestaudio/best",
         outtmpl=str(dest / "%(id)s.%(ext)s"),
         noplaylist=True,
@@ -54,18 +58,25 @@ def _options(dest: Path, *, quiet: bool, hooks: list[Callable[[dict[str, Any]], 
     )
 
 
-def _finished_file(info: dict[str, Any], meta: spotify.SpotifyTrack | None) -> Path:
-    """Renames the converted MP3 to "Artist - Title.mp3", with the Spotify tags when there are some."""
+def _finished_file(info: dict[str, Any], track: Track, meta: spotify.SpotifyTrack | None) -> Path:
+    """Tags the converted MP3 and renames it to "Artist - Title.mp3"."""
     if info.get("_type") in ("playlist", "multi_video"):
         info = next(e for e in info["entries"] if e)
     mp3 = Path(info["requested_downloads"][0]["filepath"])
+    duration: float | None
     if meta is not None:
-        spotify.write_tags(mp3, meta)
-        name = _filename(meta.title, meta.artist)
+        found, duration = track.tags.completed_by(meta.tags), meta.duration
     else:
         fields = describe(info)
-        name = _filename(fields["title"], fields["artist"])
-    return mp3.rename(mp3.with_name(name))
+        found = Tags(title=fields["title"], artist=fields["artist"]).completed_by(tags.from_info(info))
+        if info.get("extractor_key") == "Youtube" and found.album:
+            found = found.completed_by(youtube_music.album_tags(info["id"]))
+        found, duration = found.completed_by(track.tags), info.get("duration")
+    if found.album:  # a song, not any video
+        found = found.completed_by(deezer.extra_tags(found, duration))
+        found = found.completed_by(musicbrainz.extra_tags(found, duration))
+    tags.write(mp3, found)
+    return mp3.rename(mp3.with_name(_filename(found.title, found.artist)))
 
 
 def download_mp3(
@@ -89,10 +100,10 @@ def download_mp3(
         if cancel is not None and cancel.is_set():
             raise Cancelled
 
-    url, info, meta = track.url, track.info, None
+    url, info, meta, session = track.url, track.info, None, False
     if track.spotify_id:
         on_progress("matching")
-        meta = spotify.track_meta(track.spotify_id)
+        meta = spotify.track_meta(track.spotify_id, album_known=track.tags.track_number is not None)
         url, info = spotify.find_on_youtube_music(meta), None
         check_cancel()
 
@@ -108,16 +119,15 @@ def download_mp3(
         if d["status"] == "started" and d["postprocessor"] == "ExtractAudio":
             on_progress("converting")
 
-    opts = _options(dest, quiet=quiet, hooks=[progress_hook, postprocessor_hook])
-    with YoutubeDL(opts) as ydl:
-        if info is None:
-            on_progress("downloading")
-            info = ydl.extract_info(url, download=False, process=False)
-        if info.get("is_live"):
-            raise UserError("live_not_supported", LIVE_NOT_SUPPORTED)
-        if meta is None:
-            on_meta(describe(info))
-        check_cancel()
+    if info is None:
+        on_progress("downloading")
+        info, session = ytdlp.read(url, dest)
+    if info.get("is_live"):
+        raise UserError("live_not_supported", LIVE_NOT_SUPPORTED)
+    if meta is None:
+        on_meta(describe(info))
+    check_cancel()
+    with YoutubeDL(_options(dest, quiet=quiet, session=session, hooks=[progress_hook, postprocessor_hook])) as ydl:
         info = ydl.process_ie_result(info, download=True)
 
-    return _finished_file(info, meta)
+    return _finished_file(info, track, meta)

@@ -1,3 +1,4 @@
+import logging
 import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -6,8 +7,10 @@ from typing import Any, ClassVar
 import pytest
 
 import platine.downloader
-import platine.sources
+import platine.ytdlp
+from platine import deezer, musicbrainz, spotify, youtube_music
 from platine.config import settings
+from platine.tags import Tags
 
 
 @pytest.fixture(autouse=True)
@@ -15,10 +18,21 @@ def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterat
     """Every test works in its own folder, without proxy, cookies or password."""
     monkeypatch.setattr(settings, "workdir", tmp_path / "work")
     monkeypatch.setattr(settings, "cookies_file", None)
+    monkeypatch.setattr(settings, "cookies_browser", None)
+    monkeypatch.setattr(settings, "max_playlist_items", 100)
     monkeypatch.setattr(settings, "proxy", None)
     monkeypatch.setattr(settings, "auth_password", None)
     monkeypatch.setattr(settings, "max_concurrent", 2)
+    spotify._album_places.cache_clear()
+    youtube_music._album.cache_clear()
+    # No network in unit tests: Deezer is only asked for in its own tests.
+    monkeypatch.setattr(deezer, "extra_tags", lambda tags, duration: Tags())
+    monkeypatch.setattr(musicbrainz, "extra_tags", lambda tags, duration: Tags())
+    # The command line silences the logs of Platine: give them back to the next test.
+    logger = logging.getLogger("platine")
+    level = logger.level
     yield
+    logger.setLevel(level)
 
 
 def wait_for(condition: Callable[[], bool], timeout: float = 5.0) -> None:
@@ -32,12 +46,12 @@ def wait_for(condition: Callable[[], bool], timeout: float = 5.0) -> None:
 class FakeYoutubeDL:
     """Mimics the part of yt_dlp.YoutubeDL that Platine uses, without network or ffmpeg.
 
-    `results`: what successive `extract_info` calls return.
+    `results`: what successive `extract_info` calls return, or raise.
     `wrap_in_playlist`: `process_ie_result` returns the track inside a playlist, as yt-dlp
     does for some pages.
     """
 
-    results: ClassVar[list[dict[str, Any]]] = []
+    results: ClassVar[list[dict[str, Any] | Exception]] = []
     instances: ClassVar[list["FakeYoutubeDL"]] = []
     wrap_in_playlist: ClassVar[bool] = False
 
@@ -54,7 +68,10 @@ class FakeYoutubeDL:
 
     def extract_info(self, url: str, download: bool = False, process: bool = True) -> dict[str, Any]:
         self.extracted.append(url)
-        return dict(FakeYoutubeDL.results.pop(0))
+        result = FakeYoutubeDL.results.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return dict(result)
 
     def process_ie_result(self, info: dict[str, Any], download: bool = True) -> dict[str, Any]:
         for hook in self.opts.get("progress_hooks", []):
@@ -77,7 +94,7 @@ def fake_ydl(monkeypatch: pytest.MonkeyPatch) -> type[FakeYoutubeDL]:
     FakeYoutubeDL.results = []
     FakeYoutubeDL.instances = []
     FakeYoutubeDL.wrap_in_playlist = False
-    monkeypatch.setattr(platine.sources, "YoutubeDL", FakeYoutubeDL)
+    monkeypatch.setattr(platine.ytdlp, "YoutubeDL", FakeYoutubeDL)
     monkeypatch.setattr(platine.downloader, "YoutubeDL", FakeYoutubeDL)
     return FakeYoutubeDL
 

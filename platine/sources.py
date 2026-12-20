@@ -5,12 +5,11 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
-from yt_dlp import YoutubeDL
-
 from . import spotify, ytdlp
 from .config import settings
 from .errors import LIVE_NOT_SUPPORTED, UserError
 from .models import Resolved, Track
+from .tags import Tags
 
 SITE_NAMES = {
     "music.youtube.com": "YouTube Music",
@@ -63,6 +62,15 @@ def describe(info: dict) -> dict:
     }
 
 
+def _is_album(info: dict) -> bool:
+    """Whether a list of tracks is an album, in its order, and not a playlist."""
+    return (
+        info.get("album_type") in ("album", "ep", "single", "compilation")  # SoundCloud
+        or info.get("extractor_key") == "BandcampAlbum"
+        or str(info.get("id")).startswith("OLAK5uy_")  # YouTube and YouTube Music
+    )
+
+
 def resolve(url: str) -> Resolved:
     """Reads `url` and returns the tracks it points to: one, or a whole playlist or album."""
     url = url.strip()
@@ -71,26 +79,28 @@ def resolve(url: str) -> Resolved:
     if spotify.is_spotify(url):
         return spotify.resolve(url)
 
-    with (
-        tempfile.TemporaryDirectory(prefix="resolve-") as tmp,
-        YoutubeDL(ytdlp.options(Path(tmp), noplaylist=True)) as ydl,
-    ):
-        info = ydl.extract_info(url, download=False, process=False)
-        # A page that points to another link (embedded player, short link...): follow it.
-        for _ in range(3):
-            if info.get("_type") not in ("url", "url_transparent"):
-                break
-            info = ydl.extract_info(info["url"], download=False, process=False)
+    with tempfile.TemporaryDirectory(prefix="resolve-") as tmp:
+        info, session = ytdlp.read(url, Path(tmp), hops=3)
 
     source = site_name(url)
     if info.get("_type") in ("playlist", "multi_video"):
-        entries = itertools.islice((e for e in info.get("entries") or [] if e), settings.max_playlist_items)
+        entries = list(itertools.islice((e for e in info.get("entries") or [] if e), settings.max_playlist_items))
         tracks = [
             Track(url=e.get("webpage_url") or e["url"], source=source, **describe(e))
             for e in entries
             if e.get("webpage_url") or e.get("url")
         ]
-        return Resolved(tracks, playlist=info.get("title") or "Playlist")
+        name = (info.get("title") or "Playlist").removeprefix("Album - ")  # added by YouTube
+        if _is_album(info):
+            complete = len(entries) < settings.max_playlist_items
+            total = info.get("playlist_count") or (len(tracks) if complete else None)
+            for number, track in enumerate(tracks, start=1):
+                track.tags = Tags(
+                    album=name, album_artist=info.get("album_artist"), track_number=number, track_total=total
+                )
+        return Resolved(tracks, playlist=name)
     if info.get("is_live"):
         raise UserError("live_not_supported", LIVE_NOT_SUPPORTED)
-    return Resolved([Track(url=info.get("webpage_url") or url, source=source, info=info, **describe(info))])
+    # Details read with the browser session are not reused: the download tries without it first.
+    reusable = None if session else info
+    return Resolved([Track(url=info.get("webpage_url") or url, source=source, info=reusable, **describe(info))])
