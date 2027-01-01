@@ -133,7 +133,7 @@ jobs:
           if-no-files-found: error
       - name: Upload to Codecov
         if: ${{ !cancelled() && env.CODECOV_TOKEN != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ env.CODECOV_TOKEN }}
           files: coverage/python/coverage.xml
@@ -183,7 +183,7 @@ jobs:
           if-no-files-found: error
       - name: Upload to Codecov
         if: ${{ !cancelled() && env.CODECOV_TOKEN != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ env.CODECOV_TOKEN }}
           files: coverage/js/lcov.info
@@ -228,7 +228,7 @@ jobs:
         run: >-
           trivy fs --config trivy.yaml --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           --ignore-unfixed=false --exit-code 0 --format sarif --output trivy-fs.sarif .
-      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         # Pull requests from forks get a read-only token, which cannot upload.
         if: ${{ !cancelled() && !github.event.pull_request.head.repo.fork }}
         with:
@@ -314,7 +314,7 @@ jobs:
           uv run --no-sync genbadge coverage -l -n "python coverage" -i site/data/python/coverage.xml -o site/build/badges/python.svg
           uv run --no-sync lcov_cobertura site/data/js/lcov.info -b . -o site/data/js/cobertura.xml
           uv run --no-sync genbadge coverage -l -n "js coverage" -i site/data/js/cobertura.xml -o site/build/badges/js.svg
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: env.ON_MAIN == 'true'
         with:
           path: site/build
@@ -394,7 +394,7 @@ jobs:
         run: >-
           trivy image --config trivy.yaml --scanners vuln,secret --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           --exit-code 0 --format sarif --output trivy-image.sarif platine:scan
-      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: ${{ !cancelled() && !github.event.pull_request.head.repo.fork }}
         with:
           sarif_file: trivy-image.sarif
